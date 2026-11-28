@@ -24,6 +24,8 @@ class CausalImpactResult:
     cumulative_ci_low: float
     cumulative_ci_high: float
     relative_effect: float  # effect / average counterfactual
+    relative_ci_low: float  # CI of the average effect / average counterfactual
+    relative_ci_high: float
     predicted: np.ndarray  # counterfactual for every step (pre: one-step-ahead, NaN while diffuse)
     predicted_low: np.ndarray
     predicted_high: np.ndarray
@@ -96,6 +98,21 @@ def _mixture_quantile(w, mu, sd, q):
     return (lo + hi) / 2
 
 
+def _log_prior(log_sd_obs, log_sd_level, prior_level_sd):
+    """Log prior density per unit of (log sd_obs, log sd_level), up to a constant.
+
+    Observation SD: uniform. Level SD: uniform if prior_level_sd is None, else
+    CausalImpact's level prior, sd_level^2 ~ InverseGamma(N/2, N * prior_level_sd^2 / 2)
+    with N = 32 pseudo-observations (standardized scale).
+    """
+    lp = np.array(log_sd_obs, dtype=float)  # uniform on sd -> exp(log sd) per unit of log sd
+    if prior_level_sd is None:
+        return lp + log_sd_level
+    a_ig, b_ig = _LEVEL_PRIOR_N / 2, _LEVEL_PRIOR_N * prior_level_sd**2 / 2
+    s2 = np.exp(2 * np.asarray(log_sd_level, dtype=float))
+    return lp - a_ig * np.log(s2) - b_ig / s2  # IG density on s2 times Jacobian 2 * s2
+
+
 def causal_impact(
     y,
     X=None,
@@ -110,10 +127,10 @@ def causal_impact(
     n_pre: number of pre-intervention steps; steps n_pre..n-1 are the post-period.
     prior_level_sd: prior guess for the SD of the level's random walk, on the
         standardized scale. None (default) puts a uniform prior on it. 0.01 reproduces
-        CausalImpact's default (an inverse-gamma prior worth 32 pseudo-observations);
-        that default assumes the controls explain almost all of y and gives overconfident
-        intervals when y's level drifts (95% intervals covered 58-81% in simulations
-        with drift, vs 96-99.5% for the uniform prior).
+        CausalImpact's default level prior (inverse-gamma, 32 pseudo-observations); the
+        observation SD keeps a uniform prior either way. That default assumes the controls
+        explain almost all of y and gives overconfident intervals when y's level drifts:
+        see docs/calibration/causal_impact_coverage.py for coverage under both priors.
 
     Model (Brodersen et al. 2015, "Inferring causal impact using Bayesian structural
     time-series models"): y_t = mu_t + x_t' beta + e_t, with a random-walk level mu_t
@@ -122,15 +139,20 @@ def causal_impact(
     regression on the controls (the paper's "synthetic control") plus the level gives
     the posterior predictive counterfactual, including observation noise. Effects are
     actual minus counterfactual: pointwise, cumulative and relative (average effect /
-    average counterfactual). Pre-period predictions are one-step-ahead.
+    average counterfactual, with its interval scaled the same way). Pre-period predictions
+    are one-step-ahead.
 
     Inference is Bayesian but exact rather than MCMC: beta has a flat prior and is
     integrated out by the Kalman filter, and the two noise SDs are integrated out on a
     grid (uniform prior on the observation SD). Intervals are quantiles of the resulting
     mixture of Gaussians. p_value is the paper's one-sided posterior tail-area
-    probability; 1 - p_value is the posterior probability of a causal effect. Unlike
-    CausalImpact there is no spike-and-slab selection of controls, so pass only
-    relevant controls.
+    probability; 1 - p_value is the posterior probability of a causal effect.
+
+    Deviations from CausalImpact: no spike-and-slab selection of controls (pass only
+    relevant ones); a diffuse rather than data-centred prior on the initial level; a
+    uniform prior on the observation SD; and, by default, a uniform prior on the level SD
+    (see prior_level_sd). The grid caps both SDs at 3 (standardized), which binds only
+    for very short pre-periods.
 
     Identifying assumptions: the controls are unaffected by the intervention; the
     relationship between y and the controls (and the level dynamics) that held before
@@ -151,8 +173,12 @@ def causal_impact(
     if not (np.isfinite(y).all() and np.isfinite(X).all()):
         raise ValueError("y and X must be finite")
     k = X.shape[1]
-    if n_pre is None or not (k + 3 <= n_pre < n):
-        raise ValueError(f"n_pre must be in [{k + 3}, {n - 1}] (enough pre steps to fit)")
+    if n_pre is None or isinstance(n_pre, bool) or int(n_pre) != n_pre:
+        raise ValueError("n_pre must be an integer")
+    n_pre = int(n_pre)
+    # m = k + 1 steps resolve the diffuse start; keep at least 4 more to inform 2 noise SDs.
+    if not (k + 5 <= n_pre < n):
+        raise ValueError(f"n_pre must be in [{k + 5}, {n - 1}] (enough pre steps to fit)")
     if not 0 < alpha < 1:
         raise ValueError("alpha must be in (0, 1)")
     if prior_level_sd is not None and not prior_level_sd > 0:
@@ -171,22 +197,12 @@ def causal_impact(
     yp, Zpre, Zp = ys[:n_pre], Z[:n_pre], Z[n_pre:]
 
     # Posterior over (sd_obs, sd_level) on a log grid: a coarse pass finds where the mass
-    # is, a fine pass integrates over it. Observation SD: uniform prior. Level SD: the
-    # CausalImpact default, an inverse-gamma prior on sd_level^2 centred on prior_level_sd
-    # (standardized scale) worth 32 pseudo-observations, or uniform if prior_level_sd is None.
-    def log_prior(gso, gsl):
-        lp = gso.copy()  # uniform on sd_obs -> density exp(log sd) per unit of log sd
-        if prior_level_sd is None:
-            return lp + gsl
-        a_ig, b_ig = _LEVEL_PRIOR_N / 2, _LEVEL_PRIOR_N * prior_level_sd**2 / 2
-        s2 = np.exp(2 * gsl)
-        return lp - a_ig * np.log(s2) - b_ig / s2  # IG on s2, times Jacobian 2*s2
-
+    # is, a fine pass integrates over it.
     def grid(log_so, log_sl):
         gso, gsl = (v.ravel() for v in np.meshgrid(log_so, log_sl))
         s2o, s2l = np.exp(2 * gso), np.exp(2 * gsl)
         out = _kalman(yp, Zpre, s2o, s2l)
-        return gso, gsl, s2o, s2l, out, out[0] + log_prior(gso, gsl)
+        return gso, gsl, s2o, s2l, out, out[0] + _log_prior(gso, gsl, prior_level_sd)
 
     co = np.linspace(np.log(1e-3), np.log(3.0), 25)
     cl = np.linspace(np.log(1e-4), np.log(3.0), _GRID_LEVEL)
@@ -240,6 +256,8 @@ def causal_impact(
         cumulative_ci_low=float(cum_low[-1]),
         cumulative_ci_high=float(cum_high[-1]),
         relative_effect=float(effect / counterfactual),
+        relative_ci_low=float(cum_low[-1] / h / counterfactual),
+        relative_ci_high=float(cum_high[-1] / h / counterfactual),
         predicted=predicted,
         predicted_low=predicted_low,
         predicted_high=predicted_high,

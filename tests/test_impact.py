@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from causal import causal_impact
-from causal.impact import _forecast, _kalman
+from causal.impact import _forecast, _kalman, _log_prior
 
 
 def _series(effect, n=100, n_pre=70, seed=1):
@@ -111,6 +111,43 @@ def test_short_window_45_days():
     assert len(r.cumulative_path) == 15
 
 
+def test_level_prior_matches_scipy_inverse_gamma():
+    # Density per unit of log sd = invgamma.pdf(sd^2) * d(sd^2)/d(log sd) = pdf * 2 sd^2.
+    from scipy import stats
+
+    log_sd = np.linspace(np.log(0.003), np.log(0.05), 9)
+    s2 = np.exp(2 * log_sd)
+    ref = np.log(stats.invgamma.pdf(s2, a=16, scale=32 * 0.01**2 / 2) * 2 * s2)
+    ours = _log_prior(np.zeros_like(log_sd), log_sd, 0.01)
+    assert np.allclose(ours - ours[0], ref - ref[0])
+    # uniform prior on sd -> density proportional to sd per unit of log sd
+    assert np.allclose(_log_prior(log_sd, log_sd, None), 2 * log_sd)
+
+
+def test_recovers_control_weights_and_relative_effect():
+    # No level drift here, so the weights are identified (with drift, the random-walk
+    # level and trending controls are partly collinear).
+    rng = np.random.default_rng(11)
+    X = np.cumsum(rng.normal(0.3, 1, (100, 2)), axis=0) + 50
+    y = 10 + 0.8 * X[:, 0] + 0.3 * X[:, 1] + rng.normal(0, 1, 100)
+    y[70:] += 5.0
+    r = causal_impact(y, X, 70)
+    assert np.allclose(r.beta, [0.8, 0.3], atol=0.1)
+    assert r.ci_low < 5.0 < r.ci_high
+    n_pre = 70
+    cf = r.predicted[n_pre:].mean()
+    assert np.isclose(r.relative_effect, r.effect / cf)
+    assert np.isclose(r.relative_ci_low, r.ci_low / cf)
+    assert np.isclose(r.relative_ci_high, r.ci_high / cf)
+
+
+def test_p_value_agrees_with_interval():
+    # p and the CI come from the same posterior: the 95% CI excludes 0 iff p < 0.025.
+    for seed, effect in [(1, 5.0), (4, 0.0), (5, 1.0), (6, 2.0), (7, 0.5)]:
+        r = causal_impact(*_series(effect=effect, seed=seed))
+        assert (r.ci_low > 0 or r.ci_high < 0) == (r.p_value < 0.025)
+
+
 @pytest.mark.parametrize(
     "kwargs",
     [
@@ -119,6 +156,10 @@ def test_short_window_45_days():
         {"n_pre": 100},
         {"alpha": 1.5, "n_pre": 70},
         {"prior_level_sd": 0.0, "n_pre": 70},
+        {"prior_level_sd": -0.1, "n_pre": 70},
+        {"alpha": 0.0, "n_pre": 70},
+        {"n_pre": 6},  # 2 controls: needs at least 7 pre steps
+        {"n_pre": 70.5},
     ],
 )
 def test_rejects_bad_arguments(kwargs):
@@ -139,3 +180,8 @@ def test_rejects_bad_data():
     X2[:n_pre, 0] = 1.0
     with pytest.raises(ValueError):
         causal_impact(y, X2, n_pre)
+    with pytest.raises(ValueError):
+        causal_impact(np.column_stack([y, y]), X, n_pre)  # 2-D y
+    with pytest.raises(ValueError):
+        causal_impact(np.full(len(y), 3.0), X, n_pre)  # constant y
+    assert causal_impact(y, X, 70.0).effect == causal_impact(y, X, 70).effect

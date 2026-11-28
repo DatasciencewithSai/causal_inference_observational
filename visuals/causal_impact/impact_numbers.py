@@ -102,7 +102,7 @@ STORIES = {
         dp=1,
         title="Did one-tap checkout work?",
         subtitle="Shipped to all iOS users  ·  Metric: daily checkouts  ·  45 days",
-        pill_c="Android + web",
+        pill_c="Other platforms",
         pill_t="iOS · one-tap",
         icon_t="phone",
         icon_c="devices",
@@ -146,7 +146,10 @@ def axis(values, pad=0.06, n=3, top=None):
     lo, hi = v.min(), v.max()
     span = hi - lo
     lo, hi = lo - pad * span, hi + (pad if top is None else top) * span
-    return {"lo": round(float(lo), 1), "hi": round(float(hi), 1), "ticks": nice_ticks(lo, hi, n)}
+    ticks = nice_ticks(lo, hi, n)
+    if len(ticks) < 2:  # always show a scale
+        ticks = nice_ticks(lo, hi, n + 1)
+    return {"lo": round(float(lo), 1), "hi": round(float(hi), 1), "ticks": ticks}
 
 
 def analyse(name, cfg):
@@ -221,7 +224,8 @@ def analyse(name, cfg):
         "cum_ci_tile": f"CI {f(r.cumulative_ci_low, 0)} – {f(r.cumulative_ci_high, 0)}",
         "rel": f"{r.relative_effect * 100:+.1f}%",
         "p": p_txt,
-        "placebo": f"placebo launch at day {PLACEBO_PRE + 1}: p = {placebo.p_value:.2f}",
+        "placebo": f"placebo: fake launch day {PLACEBO_PRE + 1}, days 1–{N_PRE} only: "
+        f"p = {placebo.p_value:.2f}",
         "naive_warn": f"Naive before/after said {f(naive, sign=True)}: "
         f"{naive / r.effect:.1f}× too high",
         "ax_q": axis(y, n=3, top=0.2),  # headroom for the launch label

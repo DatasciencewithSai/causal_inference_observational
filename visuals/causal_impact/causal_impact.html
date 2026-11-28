@@ -337,8 +337,6 @@ function cSynthetic(lt){
   launchLine(g, m, 1, null);
   const kp = FIRST + (N - FIRST) * P(lt, .8, 4.6, lin);
   band(D.lo, D.hi, m, FIRST, kp, 'rgba(21,23,28,.10)');
-  const sh = P(lt, 4.6, 5.2);
-  if (sh > 0){ ctx.save(); ctx.globalAlpha *= sh; band(D.pred, D.y, m, N_PRE + 1, N, 'rgba(47,91,255,.20)'); ctx.restore(); }
   path(D.y, m, 1, N, C.B, 2.5);
   path(D.pred, m, FIRST, kp, C.text, 2, [6, 4]);
   alpha(P(lt, 1.6, 2.0), () => text(S.pre_note, (g.x0 + m.xl)/2, g.y0 + 12, { size:12, w:600, color:C.text, align:'center' }));
@@ -370,16 +368,16 @@ function cReadout(lt){
     axes(g1, m1); axes(g2, m2);
     launchLine(g1, m1, 1, null); launchLine(g2, m2, 1, null);
   });
-  band(D.eff_lo, D.eff_hi, m1, FIRST, k, 'rgba(47,91,255,.14)');
-  path(D.eff, m1, FIRST, k, C.B, 2);
+  band(D.eff_lo, D.eff_hi, m1, FIRST, k, 'rgba(21,23,28,.10)');
+  path(D.eff, m1, FIRST, k, C.text, 2);
   const CUM = Array(N_PRE).fill(0).concat(D.cum), CUM_LO = Array(N_PRE).fill(0).concat(D.cum_lo), CUM_HI = Array(N_PRE).fill(0).concat(D.cum_hi);
   const kc = N_PRE + (N - N_PRE) * P(lt, 3.0, 5.0, lin);
-  band(CUM_LO, CUM_HI, m2, N_PRE, kc, 'rgba(47,91,255,.14)');
-  path(CUM, m2, 1, Math.max(1.01, Math.min(k, kc)), C.B, 2.5);
+  band(CUM_LO, CUM_HI, m2, N_PRE, kc, 'rgba(21,23,28,.10)');
+  path(CUM, m2, 1, Math.max(1.01, Math.min(k, kc)), C.text, 2.5);
   alpha(P(lt, 2.4, 2.8), () => text('≈ 0 before: the model fits', (g1.x0 + m1.xl)/2, g1.y0 + 8, { size:11, w:600, color:C.muted, align:'center' }));
-  alpha(P(lt, 4.2, 4.6), () => text(`${S.effect_short}/day`, g1.x1 + 6, m1.Y(S.effect_v) + 4, { size:12, w:800, color:C.B }));
+  alpha(P(lt, 4.2, 4.6), () => text(`${S.effect_short}/day`, g1.x1 + 6, m1.Y(S.effect_v) + 4, { size:12, w:800, color:C.text }));
   alpha(P(lt, 5.0, 5.4), () => {
-    text(S.cum, g2.x1 + 6, m2.Y(S.cum_v) + 5, { size:14, w:800, color:C.B });
+    text(S.cum, g2.x1 + 6, m2.Y(S.cum_v) + 5, { size:14, w:800, color:C.text });
     text(S.cum_ci, g2.x1 + 6, m2.Y(S.cum_v) + 22, { size:11, w:600, font:MONO, color:C.muted });
   });
   alpha(P(lt, 5.6, 6.0), () => text('Shaded = 95% credible interval', BW - 24, 314, { size:11, w:600, color:C.muted, align:'right' }));
