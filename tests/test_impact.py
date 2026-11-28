@@ -92,6 +92,25 @@ def test_level_only_without_controls():
     assert r.beta.shape == (0,)
 
 
+def test_paper_default_prior_is_tighter_and_one_sided_p():
+    y, X, n_pre = _series(effect=5.0)
+    uniform = causal_impact(y, X, n_pre)
+    paper = causal_impact(y, X, n_pre, prior_level_sd=0.01)  # CausalImpact's default
+    # The informative prior shrinks the level drift, so intervals narrow.
+    assert paper.sigma_level < uniform.sigma_level
+    assert paper.ci_high - paper.ci_low < uniform.ci_high - uniform.ci_low
+    # One-sided tail-area probability: a null result sits near 0.5, never above it.
+    null = causal_impact(*_series(effect=0.0, seed=4))
+    assert 0 < null.p_value <= 0.5
+
+
+def test_short_window_45_days():
+    y, X, n_pre = _series(effect=6.0, n=45, n_pre=30, seed=2)
+    r = causal_impact(y, X, n_pre)
+    assert r.ci_low < 6.0 < r.ci_high
+    assert len(r.cumulative_path) == 15
+
+
 @pytest.mark.parametrize(
     "kwargs",
     [
@@ -99,6 +118,7 @@ def test_level_only_without_controls():
         {"n_pre": 2},
         {"n_pre": 100},
         {"alpha": 1.5, "n_pre": 70},
+        {"prior_level_sd": 0.0, "n_pre": 70},
     ],
 )
 def test_rejects_bad_arguments(kwargs):

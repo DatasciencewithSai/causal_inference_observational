@@ -12,9 +12,16 @@ Sister repos: [experimentation_ab_testing](https://github.com/DatasciencewithSai
 |---|---|---|
 | `causal.did` | Difference-in-differences (2x2), cluster-robust SEs | Parallel trends |
 | `causal.propensity` | Propensity scores, IPW average treatment effect, covariate balance (SMD) | No unmeasured confounding, overlap |
-| `causal.impact` | CausalImpact-style time-series counterfactual (local level + control series, exact Bayesian intervals) | Controls unaffected; pre-period relationship holds |
+| `causal.impact` | CausalImpact (Brodersen et al. 2015): synthetic control from unaffected series + random-walk level, exact Bayesian intervals | Controls unaffected; pre-period relationship holds |
 
-Planned (see [docs/ROADMAP.md](docs/ROADMAP.md)): event-study DiD, synthetic control, market matching,
+`causal_impact` follows Brodersen et al. (2015) and Google's CausalImpact defaults (local level +
+static regression on standardized data, one-step-ahead pre-period fit, one-sided posterior
+tail-area p-value) with two deliberate differences: no spike-and-slab selection of controls, and a
+uniform prior on the level's drift by default. Google's informative default
+(`prior_level_sd=0.01`) is available, but in simulations with a drifting level its 95% intervals
+covered only 58-81%, against 96-99.5% for the uniform prior.
+
+Planned (see [docs/ROADMAP.md](docs/ROADMAP.md)): event-study DiD, Abadie-style synthetic control (convex donor weights), market matching,
 regression discontinuity, matching estimators.
 
 ## Install
@@ -44,7 +51,9 @@ ps = propensity_scores(covariates, treated)
 standardized_mean_differences(covariates, treated, ipw_weights(ps, treated))  # balance check
 
 # CausalImpact-style: one treated series, control series the intervention didn't touch
-r = causal_impact(y_market, X=control_markets, n_pre=70)  # first 70 steps are pre-period
+r = causal_impact(y_market, X=control_markets, n_pre=30)  # first 30 steps are pre-period
+r.effect, r.ci_low, r.ci_high, r.cumulative, r.relative_effect
+causal_impact(y_market, X=control_markets, n_pre=30, prior_level_sd=0.01)  # Google's default prior
 r.effect, r.ci_low, r.ci_high, r.cumulative, r.relative_effect
 ```
 
@@ -55,9 +64,9 @@ regression (`did_pre_post.mp4`). Every number on screen comes from `did_numbers.
 simulates the store panel and runs `diff_in_diff`. Re-render with `node render.js` from that
 folder (Playwright + ffmpeg).
 
-`visuals/causal_impact/` has two one-minute animated explainers of CausalImpact, from one page:
-a TV ad in one city (`causal_impact.mp4`) and a product feature shipped to all iOS users with no
-A/B test (`causal_impact_feature.mp4`). `impact_numbers.py` simulates each story, runs
+`visuals/causal_impact/` has two one-minute animated explainers of CausalImpact (45 days, launch
+on day 31), from one page: a TV ad in one city (`causal_impact.mp4`) and a product feature shipped
+to all iOS users with no A/B test (`causal_impact_feature.mp4`). `impact_numbers.py` simulates each story, runs
 `causal_impact`, checks the on-screen arithmetic and writes `<story>.data.js`, which the page
 loads (`causal_impact.html?story=feature`). Re-render from that folder with
 `PAGE='causal_impact.html?story=feature' node render.js causal_impact_feature.mp4` (Playwright + ffmpeg).

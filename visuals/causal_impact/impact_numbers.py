@@ -1,6 +1,6 @@
 """Numbers for causal_impact.html: simulated stories analysed with causal.causal_impact.
 
-Each story simulates 100 days (launch on day 71) for one treated series and three control
+Each story simulates 45 days (launch on day 31) for one treated series and three control
 series, runs causal_impact, checks that the rounded on-screen arithmetic adds up, and writes
 <story>.data.js, which the page loads (?story=<name>). No number on screen is typed by hand.
 
@@ -8,7 +8,7 @@ Stories:
   tv       - a TV ad runs in Denver only; Austin, Phoenix and Seattle get no ad.
   feature  - one-tap checkout ships to every iOS user in an App Store release (no A/B test);
              Android, mobile web and desktop don't have it yet. A sitewide sale hits every
-             platform on days 84-87.
+             platform on days 36-39.
 
 Run: .venv/bin/python visuals/causal_impact/impact_numbers.py
 """
@@ -21,12 +21,15 @@ import numpy as np
 
 from causal import causal_impact
 
-N, N_PRE = 100, 70
+N, N_PRE = 45, 30
+LAUNCH = N_PRE + 1
+PLACEBO_PRE = 20  # placebo: pretend launch on day 21, using pre-launch days only
+FIRST = 6  # first day the model line is drawn (after the diffuse start)
 HERE = Path(__file__).parent
 
 
-def simulate_tv():
-    rng = np.random.default_rng(20261169)
+def simulate_tv(seed=20261151):
+    rng = np.random.default_rng(seed)
     day = np.arange(1, N + 1)
     weekly = np.array([0.0, 4, 6, 5, 2, -9, -8])[day % 7]  # weekend dip
     trend = 0.9 * day  # growth shared by every market
@@ -42,12 +45,12 @@ def simulate_tv():
     return y, X, 30.0
 
 
-def simulate_feature(seed=20261166):
+def simulate_feature(seed=20261184):
     rng = np.random.default_rng(seed)
     day = np.arange(1, N + 1)
     weekly = np.array([0.0, -0.02, -0.03, -0.02, 0.01, 0.06, 0.07])[day % 7]  # weekend shopping
     growth = 0.0015 * day
-    sale = np.where((day >= 84) & (day <= 87), 0.22, 0.0)  # sitewide sale, every platform
+    sale = np.where((day >= 36) & (day <= 39), 0.22, 0.0)  # sitewide sale, every platform
     common = 1 + growth + weekly + sale
     X = np.column_stack(
         [
@@ -66,7 +69,7 @@ STORIES = {
         simulate=simulate_tv,
         dp=1,
         title="Did the TV ad work?",
-        subtitle="Ad in Denver only  ·  Metric: daily sign-ups  ·  100 days",
+        subtitle="Ad in Denver only  ·  Metric: daily sign-ups  ·  45 days",
         pill_c="No ad · 3 cities",
         pill_t="TV ad · Denver",
         icon_t="tv",
@@ -77,20 +80,20 @@ STORIES = {
         sub_q="One market, no A/B test",
         sub_controls="Cities the ad never reached",
         tag_c="no ad",
-        launch="TV ad · day 71",
+        launch="TV ad · day 31",
         series="Denver sign-ups / day",
         question="how many sign-ups did the ad cause?",
         question_sub="We need Denver without the ad, which nobody can observe.",
         trap_head="DENVER · AVG SIGN-UPS / DAY",
         trap_warn="✗ Growth + seasonality get credited to the ad",
-        model_label="without the ad (model)",
-        pre_note="pre-period fit tracks the weekly wiggles",
-        post_note="band widens",
+        model_label="synthetic control (no ad)",
+        pre_note="matches Denver before launch",
+        post_note="gap = effect of the ad",
         unit="sign-ups / day",
-        cum_unit="in 30 days",
-        rel_unit="vs no-ad forecast",
+        cum_unit="in 15 days",
+        rel_unit="vs synthetic control",
         verdict="The TV ad worked",
-        footer="No A/B test?  Borrow controls  ·  Forecast the counterfactual  ·  Run a placebo",
+        footer="No A/B test?  Borrow controls  ·  Build a synthetic control  ·  Run a placebo",
         aria="One-page animated explainer of CausalImpact: measuring a TV ad with a "
         "time-series counterfactual",
     ),
@@ -98,7 +101,7 @@ STORIES = {
         simulate=simulate_feature,
         dp=1,
         title="Did one-tap checkout work?",
-        subtitle="Shipped to all iOS users  ·  Metric: daily checkouts  ·  100 days",
+        subtitle="Shipped to all iOS users  ·  Metric: daily checkouts  ·  45 days",
         pill_c="Android + web",
         pill_t="iOS · one-tap",
         icon_t="phone",
@@ -109,20 +112,20 @@ STORIES = {
         sub_q="One platform, no A/B test",
         sub_controls="Platforms without it",
         tag_c="no feature",
-        launch="iOS release · day 71",
+        launch="iOS release · day 31",
         series="iOS checkouts / day",
         question="how many checkouts did it add?",
         question_sub="It went to every iOS user at once, so there is no control group.",
         trap_head="iOS · AVG CHECKOUTS / DAY",
         trap_warn="✗ Growth + a sitewide sale get credited to the feature",
-        model_label="without one-tap (model)",
-        pre_note="pre-period fit tracks the weekly cycle",
-        post_note="sale: in forecast too",
+        model_label="synthetic control (no one-tap)",
+        pre_note="matches iOS before release",
+        post_note="sale hits both lines",
         unit="checkouts / day",
-        cum_unit="in 30 days",
-        rel_unit="vs counterfactual",
+        cum_unit="in 15 days",
+        rel_unit="vs synthetic control",
         verdict="One-tap checkout worked",
-        footer="Can't A/B test?  Borrow controls  ·  Forecast the counterfactual  ·  Run a placebo",
+        footer="Can't A/B test?  Borrow controls  ·  Build a synthetic control  ·  Run a placebo",
         aria="One-page animated explainer of CausalImpact: measuring a product feature "
         "launch with a time-series counterfactual",
     ),
@@ -149,7 +152,7 @@ def axis(values, pad=0.06, n=3, top=None):
 def analyse(name, cfg):
     y, X, truth = cfg["simulate"]()
     r = causal_impact(y, X, N_PRE)
-    placebo = causal_impact(y[:N_PRE], X[:N_PRE], 50)  # fake launch at day 51, pre-period only
+    placebo = causal_impact(y[:N_PRE], X[:N_PRE], PLACEBO_PRE)
     dp = cfg["dp"]
 
     def f(v, d=dp, sign=False):
@@ -164,7 +167,7 @@ def analyse(name, cfg):
     checks = {
         "after - before = naive": rd(rd(after) - rd(before)) == rd(naive),
         "actual - counterfactual = effect": rd(rd(after) - rd(cf)) == rd(r.effect),
-        "effect x 30 = cumulative": round(rd(r.effect) * h) == round(r.cumulative),
+        "effect x post days = cumulative": round(rd(r.effect) * h) == round(r.cumulative),
         "effect / counterfactual = relative": round(rd(r.effect) / rd(cf) * 100, 1)
         == round(r.relative_effect * 100, 1),
     }
@@ -180,7 +183,8 @@ def analyse(name, cfg):
     print(f"cumulative {r.cumulative:+.1f}  CI [{lo:.1f}, {hi:.1f}]")
     print(f"relative {r.relative_effect:+.2%}  naive/effect {naive / r.effect:.2f}x")
     print(f"weights {np.round(r.beta, 3)}  growth % {np.round(growth, 1)}")
-    print(f"placebo (fake launch day 51) {placebo.effect:+.2f}  p {placebo.p_value:.2f}")
+    fake = PLACEBO_PRE + 1
+    print(f"placebo (fake launch day {fake}) {placebo.effect:+.2f}  p {placebo.p_value:.2f}")
     for k, ok in checks.items():
         print(f"  {'ok ' if ok else 'BAD'} {k}")
 
@@ -188,6 +192,7 @@ def analyse(name, cfg):
         return [None if not np.isfinite(v) else round(float(v), 1) for v in a]
 
     eff = y - r.predicted
+    band_lo, band_hi = r.predicted_low[FIRST - 1 :], r.predicted_high[FIRST - 1 :]
     eff_lo, eff_hi = y - r.predicted_high, y - r.predicted_low
     w = r.beta
     formula = f"{cfg['treated']} ≈ level + " + " + ".join(
@@ -196,6 +201,9 @@ def analyse(name, cfg):
     p_txt = "p < 0.001" if r.p_value < 0.001 else f"p = {r.p_value:.3f}"
     story = {
         **{k: v for k, v in cfg.items() if k != "simulate"},
+        "n": N,
+        "n_pre": N_PRE,
+        "first": FIRST,
         "before": f(before),
         "after": f(after),
         "naive": f(naive, sign=True),
@@ -213,12 +221,12 @@ def analyse(name, cfg):
         "cum_ci_tile": f"CI {f(r.cumulative_ci_low, 0)} – {f(r.cumulative_ci_high, 0)}",
         "rel": f"{r.relative_effect * 100:+.1f}%",
         "p": p_txt,
-        "placebo": f"placebo launch at day 51: p = {placebo.p_value:.2f}",
+        "placebo": f"placebo launch at day {PLACEBO_PRE + 1}: p = {placebo.p_value:.2f}",
         "naive_warn": f"Naive before/after said {f(naive, sign=True)}: "
         f"{naive / r.effect:.1f}× too high",
         "ax_q": axis(y, n=3, top=0.2),  # headroom for the launch label
-        "ax_f": axis(np.r_[y, r.predicted_low[10:], r.predicted_high[10:]], n=3, top=0.15),
-        "ax_pw": axis(np.r_[eff_lo[10:], eff_hi[10:]], n=2),
+        "ax_f": axis(np.r_[y, band_lo, band_hi], n=3, top=0.15),
+        "ax_pw": axis(np.r_[eff_lo[FIRST - 1 :], eff_hi[FIRST - 1 :]], n=2),
         "ax_cum": axis(np.r_[0, r.cumulative_path_high], pad=0.04, n=2),
         "ax_ctrl": [axis(c) for c in X.T],
         "D": {

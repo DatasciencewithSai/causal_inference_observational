@@ -163,7 +163,7 @@ const BLOCKS = [
   { title:'The question',     sub:S.sub_q },
   { title:'Before vs after',  sub:'The trap', trap:true },
   { title:'Borrow controls',  sub:S.sub_controls },
-  { title:'Forecast',         sub:'Fit before, predict after' },
+  { title:'Synthetic control', sub:'Brodersen et al. (2015)' },
   { title:'The readout',      sub:'Pointwise → cumulative' },
   { title:'Verdict',          sub:'Read it, then check it' },
 ].map((b, i) => ({ ...b, x: MX + (i % 2) * (BW + GAP_X), y: ROWS[Math.floor(i / 2)] }));
@@ -221,7 +221,7 @@ function header(t){
 }
 
 // ---------- shared day charts ----------
-const N = 100, N_PRE = 70, FIRST = 10; // model lines start at day 10, after the diffuse warm-up
+const N = S.n, N_PRE = S.n_pre, FIRST = S.first; // model lines start after the diffuse warm-up
 function frame(g){
   const X = d => lerp(g.x0, g.x1, (d - 1)/(N - 1)), Y = v => lerp(g.y1, g.y0, (v - g.lo)/(g.hi - g.lo));
   return { X, Y, xl: (X(N_PRE) + X(N_PRE + 1)) / 2 };
@@ -233,7 +233,7 @@ function axes(g, m, o={}){
   ctx.restore();
   if (o.days){
     text('day 1', g.x0, g.y1 + 18, { size:11, w:500, font:MONO, color:C.dim, align:'center' });
-    text('day 100', g.x1, g.y1 + 18, { size:11, w:500, font:MONO, color:C.dim, align:'center' });
+    text(`day ${N}`, g.x1, g.y1 + 18, { size:11, w:500, font:MONO, color:C.dim, align:'center' });
   }
 }
 function launchLine(g, m, a, label){
@@ -267,7 +267,7 @@ function cQuestion(lt){
   alpha(P(lt, .3, .7), () => axes(g, m, { days:true }));
   launchLine(g, m, P(lt, 3.6, 4.0), null);
   alpha(P(lt, 3.6, 4.0), () => text(S.launch, m.xl + 6, g.y0 + 8, { size:11, w:700, font:MONO, color:C.text }));
-  path(D.y, m, 1, 1 + 99 * P(lt, .7, 5.0, lin), C.B, 2.5);
+  path(D.y, m, 1, 1 + (N - 1) * P(lt, .7, 5.0, lin), C.B, 2.5);
   alpha(P(lt, .7, 1.1), () => text(S.series, g.x0 + 8, g.y0 + 8, { size:12, w:700, color:C.B }));
   alpha(P(lt, 5.4, 5.9, eout), () => {
     text('Q:', 24, 282, { size:17, w:800 });
@@ -312,12 +312,12 @@ function cControls(lt){
       text(name, 34, y + 17, { size:12, w:700, color:C.text });
       text(S.tag_c, 190, y + 17, { size:11, w:600, font:MONO, color:C.muted, align:'right' });
       const g = { x0:34, x1:190, y0:y + 24, y1:y + 52, lo:S.ax_ctrl[i].lo, hi:S.ax_ctrl[i].hi }, m = frame(g);
-      path(D.X[i], m, 1, 1 + 99 * P(lt, t0 + .2, t0 + 1.6, lin), C.A, 2);
+      path(D.X[i], m, 1, 1 + (N - 1) * P(lt, t0 + .2, t0 + 1.6, lin), C.A, 2);
       alpha(P(lt, 2.2, 2.5), () => { ctx.save(); ctx.strokeStyle = C.dim; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(m.xl, g.y0 - 2); ctx.lineTo(m.xl, g.y1 + 2); ctx.stroke(); ctx.restore(); });
     });
   });
-  alpha(P(lt, 2.4, 2.8), () => text('WEIGHT · fit on days 1–70', 222, 96, { size:11, w:700, font:MONO, color:C.muted }));
+  alpha(P(lt, 2.4, 2.8), () => text(`WEIGHT · fit on days 1–${N_PRE}`, 222, 96, { size:11, w:700, font:MONO, color:C.muted }));
   S.weights.forEach((w, i) => {
     const yc = 82 + i * 68 + 30, k = P(lt, 2.8 + i * .4, 3.6 + i * .4);
     if (k <= 0) return;
@@ -331,7 +331,7 @@ function cControls(lt){
   });
 }
 
-function cForecast(lt){
+function cSynthetic(lt){
   const g = { x0:60, x1:446, y0:88, y1:226, ...S.ax_f }, m = frame(g);
   axes(g, m, { days:true });
   launchLine(g, m, 1, null);
@@ -356,7 +356,7 @@ function cForecast(lt){
     let x = 24 + measure('After launch:', 15, 600) + 8;
     text(S.after, x, 306, { size:17, w:800, color:C.B }); x += measure(S.after, 17, 800) + 6;
     text('actual vs', x, 306, { size:15, w:600, color:C.muted }); x += measure('actual vs', 15, 600) + 6;
-    text(`${S.cf} predicted`, x, 306, { size:17, w:800 });
+    text(`${S.cf} synthetic`, x, 306, { size:17, w:800 });
   });
 }
 
@@ -365,7 +365,7 @@ function cReadout(lt){
   const g2 = { x0:60, x1:388, y0:212, y1:290, ...S.ax_cum }, m2 = frame(g2);
   const k = FIRST + (N - FIRST) * P(lt, .8, 4.4, lin);
   alpha(P(lt, .2, .6), () => {
-    text('POINTWISE · actual − predicted, per day', 24, 86, { size:11, w:700, font:MONO, color:C.muted });
+    text('POINTWISE · actual − synthetic control, per day', 24, 86, { size:11, w:700, font:MONO, color:C.muted });
     text('CUMULATIVE · running total since launch', 24, 202, { size:11, w:700, font:MONO, color:C.muted });
     axes(g1, m1); axes(g2, m2);
     launchLine(g1, m1, 1, null); launchLine(g2, m2, 1, null);
@@ -412,7 +412,7 @@ function cVerdict(lt){
   alpha(P(lt, 3.8, 4.3, eout), () => warn(S.naive_warn, 24, 278));
 }
 
-const CONTENT = [cQuestion, cTrap, cControls, cForecast, cReadout, cVerdict];
+const CONTENT = [cQuestion, cTrap, cControls, cSynthetic, cReadout, cVerdict];
 
 
 function block(i, t){
