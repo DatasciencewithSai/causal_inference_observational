@@ -6,15 +6,38 @@ observational data and quasi-experiments.
 Sister repos: [experimentation_ab_testing](https://github.com/DatasciencewithSai/experimentation_ab_testing)
 (randomized A/B tests) and [Experimentation_guide](https://github.com/DatasciencewithSai/Experimentation_guide) (docs and reading list).
 
+## Which method should you trust?
+
+When a launch can't be randomized, several methods will each give a confident answer, and they often
+disagree. The **dress rehearsal** tests every method where the true effect is known to be zero, rejects
+the ones that find something anyway, and answers with the most accurate one left. If none is left, it
+gives no answer.
+
+```python
+from causal import Panel, analyze
+
+v = analyze(Panel(y, launched, launch=70))  # y: markets x days; launched: True per market
+print(v)
+# effect: +0.9376 (+0.5701 to +1.305), by did_trend, could detect 0.5187; rejected before_after, did, ...
+```
+
+- **Demo:** open `demo/index.html`, and keep the `demo` folder together.
+- **How it works, how well, and what it can't see:** [docs/REHEARSAL.md](docs/REHEARSAL.md).
+
 ## Methods
 
 | Module | Method | Key assumption |
 |---|---|---|
 | `causal.did` | Difference-in-differences (2x2), cluster-robust SEs | Parallel trends |
 | `causal.propensity` | Propensity scores, IPW average treatment effect, covariate balance (SMD) | No unmeasured confounding, overlap |
+| `causal.counterfactual` | DiD with own trend, synthetic control, synthetic DiD, factor model, structural time series (CausalImpact-style) | In each docstring |
+| `causal.doubly_robust` | AIPW average treatment effect | As propensity scores, but only one of two models must be right |
+| `causal.adoption` | Methods for opt-in features, including double ML through EconML (`ml` extra) | In each docstring |
+| `causal.rehearsal` | Tests all of the above on your data and picks one, or none | Errors at launch look like errors before it |
+| `causal.worlds` | Simulated launches with a known effect and chosen problems | |
 
-Planned (see [docs/ROADMAP.md](docs/ROADMAP.md)): event-study DiD, synthetic control, market matching,
-regression discontinuity, Bayesian structural time series (CausalImpact-style), matching estimators.
+Planned (see [docs/ROADMAP.md](docs/ROADMAP.md)): event-study DiD, market matching,
+regression discontinuity, matching estimators.
 
 ## Install
 

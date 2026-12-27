@@ -1,18 +1,33 @@
 """causal: causal inference for observational data and quasi-experiments."""
 
+from causal.adoption import USER_METHODS, Adoption, analyze_adoption
+from causal.counterfactual import METHODS
 from causal.did import diff_in_diff
+from causal.doubly_robust import aipw_ate
+from causal.panel import Panel
 from causal.propensity import (
     ipw_ate,
     ipw_weights,
     propensity_scores,
     standardized_mean_differences,
 )
+from causal.rehearsal import Rehearsal, Verdict, analyze, rehearse
 
 __all__ = [
+    "METHODS",
+    "USER_METHODS",
+    "Adoption",
+    "Panel",
+    "Rehearsal",
+    "Verdict",
+    "aipw_ate",
+    "analyze",
+    "analyze_adoption",
     "diff_in_diff",
     "ipw_ate",
     "ipw_weights",
     "propensity_scores",
+    "rehearse",
     "standardized_mean_differences",
 ]
 

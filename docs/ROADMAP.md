@@ -3,10 +3,14 @@
 - [x] Difference-in-differences (2x2) with cluster-robust standard errors
 - [x] Propensity scores, IPW ATE with bootstrap CI, SMD balance diagnostics
 - [ ] Event-study / staggered DiD with pre-trend checks
-- [ ] Synthetic control
+- [x] Synthetic control, synthetic DiD, and a factor model
+- [x] Dress rehearsal: test every method on the data, reject the ones that fail, pick or refuse
+- [ ] Dress rehearsal: staggered launches, and a check on real public data
+- [ ] Uplift: who to target, scored separately from the average effect
 - [ ] Market matching (time-series distance to pick control markets) — see Experimentation_guide notes
 - [ ] Regression discontinuity (local linear, bandwidth selection)
-- [ ] Bayesian structural time series (CausalImpact-style)
+- [x] Structural time series (CausalImpact-style, by maximum likelihood)
+- [ ] Bayesian version with many predictors, or an adapter to CausalImpact itself
 - [ ] Matching estimators (nearest neighbor on propensity / covariates)
-- [ ] Doubly robust (AIPW) estimator
+- [x] Doubly robust (AIPW) estimator, and double ML through EconML
 - [ ] Example notebooks per method
