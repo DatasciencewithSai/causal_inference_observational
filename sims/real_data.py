@@ -127,16 +127,21 @@ def uber(pool: ProcessPoolExecutor, year: int) -> dict:
 
 def for_demo(results: dict) -> str:
     """The few numbers the demo page shows."""
-    shown = ("rehearsal", "textbook_did", "synthetic_control", "synthetic_did")
+
+    def found(r: dict, method: str) -> float:
+        lift = r["lift_10_percent"][method]
+        return round(lift["says_effect"]["rate"] - lift["wrong_call"]["rate"], 3)
+
+    shown = ("rehearsal", "textbook_did", "synthetic_did")
     small = {
         "runs": results["runs"],
         "jobs": results["job_training"],
         "uber": {
-            year: {
-                placed: {m: r["no_effect"][m]["wrong_call"]["rate"] for m in shown}
-                for placed, r in by_placed.items()
+            placed: {
+                "false_claims": {m: r["no_effect"][m]["wrong_call"]["rate"] for m in shown},
+                "found_lift": {m: found(r, m) for m in shown},
             }
-            for year, by_placed in results["uber"].items()
+            for placed, r in results["uber"]["2014"].items()
         },
     }
     return f"window.REAL = {json.dumps(small, separators=(',', ':'))};\n"
