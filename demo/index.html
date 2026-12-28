@@ -3,6 +3,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Causal dress rehearsal</title>
 <meta name="claude:search" content="Interactive causal inference demo on simulated launches. Pick what goes wrong, see which methods get rejected on data where the answer is known to be zero, then reveal the true effect. Compares difference-in-differences, synthetic control, synthetic DiD, factor models, a CausalImpact-style model and double machine learning. Also shows results on real Uber pickups and the LaLonde job training trial. Black, white and mint. Also known as a causal method stress test or placebo test sandbox.">
+<meta name="description" content="When a launch can't be randomized, test every causal method where the true effect is zero, drop the ones that fail, and blend the rest.">
+<meta property="og:title" content="Causal dress rehearsal">
+<meta property="og:description" content="Seven methods, seven answers. Which one do you trust? Test each where the true effect is zero.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://datasciencewithsai.github.io/causal_inference_observational/demo/">
+<meta property="og:image" content="https://datasciencewithsai.github.io/causal_inference_observational/demo/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f4f4f4);--mint:#b8f5d0;--line:light-dark(#d9d9d9,#3a3a3a);--soft:light-dark(#595959,#b0b0b0);--bad:light-dark(#c4001d,#ff7a85);--dot:light-dark(#8a8a8a,#8c8c8c)}
@@ -88,6 +95,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <p id="n"></p>
 <div class="scroll"><table class="stack"><thead><tr><th>Situation</th><th>Gave an answer</th><th>95% interval held the truth</th><th>False claim, no effect</th><th>Found a +1 effect</th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="soft">These launches are simulated. Market launches are in percentage points of purchase rate; opt-in launches are in sessions per week.</p>
+<p><a href="https://github.com/DatasciencewithSai/causal_inference_observational">Code on GitHub</a> · <a href="https://github.com/DatasciencewithSai/causal_inference_observational/blob/main/docs/REHEARSAL.md">How it works, full scores and limits</a></p>
 </section>
 
 <script src="data.js"></script><script src="real.js"></script>

@@ -21,7 +21,7 @@ print(v)
 # effect: +0.9376 (+0.5701 to +1.305), from did_trend 100%, could detect 0.5187; rejected before_after, did, ...
 ```
 
-- **Demo:** open `demo/index.html`, and keep the `demo` folder together.
+- **[Live demo](https://datasciencewithsai.github.io/causal_inference_observational/demo/)**, or open `demo/index.html` from a copy of this repo.
 - **Tested on real data:** Uber pickups where nothing launched, and job training with a randomized trial as the answer.
 - **How it works, how well, and what it can't see:** [docs/REHEARSAL.md](docs/REHEARSAL.md).
 
