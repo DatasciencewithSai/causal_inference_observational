@@ -1,6 +1,6 @@
 """Score every method, and the rehearsal that picks between them, on launches with a known answer.
 
-Writes sims/rehearsal.json and demo/data.js. Needs the `ml` extra. About 40 minutes on two cores.
+Writes sims/rehearsal.json and demo/data.js. Needs the `ml` extra. About 50 minutes on two cores.
 Tuning used seeds 900,000 and up. These runs use different seeds.
 """
 
@@ -62,6 +62,11 @@ def compare(panel: Panel) -> tuple[Verdict, dict[str, Call]]:
     for r in v.rehearsals:
         half = placebo[r.method]
         calls[r.method] = (r.effect, r.effect - half, r.effect + half)
+    # What blending adds: use only the most accurate method that passed
+    passed = [r for r in v.rehearsals if r.passed]
+    top = min(passed, key=lambda r: r.error) if passed else None
+    half = crit * top.error if top else 0
+    calls["pick_one"] = (top.effect, top.effect - half, top.effect + half) if top else None
     # What rejecting adds: choose the most accurate method elsewhere, without checking these markets
     best = min(v.rehearsals, key=lambda r: (r.others**2).mean())
     calls["no_rejecting"] = calls[best.method]
@@ -78,6 +83,11 @@ def user_run(job: tuple[str, float, int]) -> tuple[Verdict, dict[str, Call]]:
         _, se = ALL_USER_METHODS[r.method](data)
         calls[r.method] = (r.effect, r.effect - 1.96 * se, r.effect + 1.96 * se)
     return v, calls
+
+
+def lifted(calls: dict[str, Call], by: float) -> dict[str, Call]:
+    """The same calls with a real effect added. Exact for launches: every method is additive."""
+    return {m: None if c is None else tuple(x + by for x in c) for m, c in calls.items()}
 
 
 def rate(flags: list[bool]) -> dict | None:
@@ -116,15 +126,14 @@ def example(world: str, seed: int, v: Verdict, truth: float) -> dict:
         "seed": seed,
         "truth": truth,
         "status": v.status,
-        "method": v.method,
-        "answer": None if v.method is None else tidy([v.effect, v.ci_low, v.ci_high]),
+        "answer": None if not v.weights else tidy([v.effect, v.ci_low, v.ci_high]),
         "methods": [
             {
                 "name": r.method,
                 "effect": tidy(r.effect),
                 "others": tidy(r.others.ravel()),
                 "own": tidy(r.own),
-                "error": tidy(r.error),
+                "weight": tidy(v.weights.get(r.method, 0)),
                 "passed": bool(r.passed),
             }
             for r in v.rehearsals
@@ -154,14 +163,24 @@ def main(runs: int) -> None:
         for track, worlds, run in tracks:
             for i, world in enumerate(worlds):
                 out[track][world] = {}
+                no_effect: list = []
                 for effect in EFFECTS:
                     seeds = [10_000 * (i + 1) + k for k in range(runs)]
                     jobs = [(world, effect, s) for s in seeds]
-                    results = list(pool.map(run, jobs, chunksize=4))
+                    if effect and track == "launch" and world != "leak":
+                        results = [(v, lifted(calls, effect)) for v, calls in no_effect]
+                        for k, redrawn in enumerate(pool.map(run, jobs[:EXAMPLES])):
+                            results[k] = redrawn
+                    else:
+                        results = list(pool.map(run, jobs, chunksize=4))
+                    if not effect:
+                        no_effect = results
                     names = results[0][1]
                     out[track][world][f"effect_{effect:g}"] = {
                         "scores": {m: score([c[m] for _, c in results], effect) for m in names},
-                        "chosen": dict(Counter(v.method or "no answer" for v, _ in results)),
+                        "leading": dict(
+                            Counter(next(iter(v.weights), "no answer") for v, _ in results)
+                        ),
                         "passed": {
                             r.method: rate([v.rehearsals[j].passed for v, _ in results])
                             for j, r in enumerate(results[0][0].rehearsals)

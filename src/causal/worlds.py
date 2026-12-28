@@ -28,6 +28,7 @@ class World:
     size_gap: float = 0.0  # how far above the others the launch markets sit, in points
     dip: float = 0.0  # temporary drop just before launch, which is what prompted it
     leak: float = 0.0  # share of the effect that reaches the other markets
+    chase: float = 0.0  # each market's own growth comes and goes; launch where it was fastest
     same_day_event: float = 0.0  # something else that starts on launch day in launch markets
 
     def draw(self, seed: int) -> Panel:
@@ -46,14 +47,31 @@ class World:
         for t in range(1, days):
             shocks[:, t] += 0.6 * shocks[:, t - 1]
         noise = rng.normal(0, 0.3, (n, days))
+        if self.chase:
+            own_growth = self._passing_growth(rng)
+            speed = np.polyfit(day[~after], own_growth[:, ~after].T, 1)[0]
+            launched = np.isin(np.arange(n), np.argsort(-speed)[: self.launch_markets])
         y = level[:, None] + season + np.outer(reaction, wave) + shocks + noise
 
+        if self.chase:
+            y += own_growth
         y += np.outer(launched, self.trend * (day - self.days_before) / 14)
         recent = (day >= self.days_before - 7) & ~after
         y -= self.dip * np.outer(launched, recent)
         y += np.outer(launched, after) * (self.effect + self.same_day_event)
         y += np.outer(~launched, after) * self.effect * self.leak
         return Panel(y, launched, self.days_before)
+
+    def _passing_growth(self, rng: np.random.Generator) -> np.ndarray:
+        """Growth that differs by market and fades over about a month, added up day by day."""
+        days, fade = self.days_before + self.days_after, 30.0
+        keep = np.exp(-1 / fade)
+        speed = np.empty((self.markets, days))
+        speed[:, 0] = rng.normal(0, 1, self.markets)
+        push = rng.normal(0, np.sqrt(1 - keep**2), (self.markets, days))
+        for t in range(1, days):
+            speed[:, t] = keep * speed[:, t - 1] + push[:, t]
+        return self.chase * np.cumsum(speed, axis=1) / 14  # chase: usual points per 14 days
 
 
 WORLDS: dict[str, World] = {
@@ -63,6 +81,7 @@ WORLDS: dict[str, World] = {
     "shared_wave": World(wave=1.5),
     "unlike_others": World(size_gap=6.0, wave=1.0),
     "dip_before": World(dip=1.5),
+    "chased_growth": World(chase=0.5),
     "leak": World(leak=0.5),
     "same_day_event": World(same_day_event=1.0),
 }

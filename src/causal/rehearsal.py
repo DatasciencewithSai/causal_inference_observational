@@ -5,8 +5,8 @@ launch, and in markets that never launched, the right answer is zero, so whateve
 there is its error. `analyze` uses that three ways:
 
 1. Reject a method that was wrong about the launch markets themselves before they launched.
-2. Among the rest, use the one with the smallest rehearsal error.
-3. Build the interval from that error, not from the method's own formula.
+2. Blend the rest, giving more weight to the ones with smaller rehearsal errors.
+3. Build the interval from the blend's own rehearsal error, wider when those methods disagree.
 
 If every method is rejected, there is no answer, and it says so. `causal.adoption` does the same for
 features that users opt in to.
@@ -47,7 +47,7 @@ class Verdict:
     """The answer, or the reason there isn't one."""
 
     status: str  # "effect", "no clear effect" or "no answer"
-    method: str | None
+    weights: Mapping[str, float]  # each trusted method's share of the answer, largest first
     effect: float
     se: float
     p_value: float
@@ -62,34 +62,53 @@ class Verdict:
 
     @classmethod
     def from_rehearsals(cls, rehearsals: tuple[Rehearsal, ...], noise, alpha: float) -> Verdict:
-        """Answer with the most accurate method that passed. `noise` is a scipy distribution."""
-        passed = [r for r in rehearsals if r.passed]
+        """Blend the methods that passed. `noise` is a scipy distribution.
+
+        Accurate methods count for more: twice the rehearsal error means 1/16 of the weight. The
+        interval covers the blend's own rehearsal error, plus how much the trusted methods disagree.
+        """
+        passed = sorted((r for r in rehearsals if r.passed), key=lambda r: r.error)
         if not passed:
             nan = float("nan")
-            return cls("no answer", None, nan, nan, nan, nan, nan, nan, rehearsals)
-        best = min(passed, key=lambda r: r.error)
+            return cls("no answer", {}, nan, nan, nan, nan, nan, nan, rehearsals)
+        w = np.array([(passed[0].error / r.error) ** 4 for r in passed])
+        w /= w.sum()
+        effects = np.array([r.effect for r in passed])
+        effect = float(w @ effects)
+        disagreement = float(w @ (effects - effect) ** 2)
+        se = float(np.sqrt(_blended_error(passed, w) ** 2 + disagreement))
         crit = noise.ppf(1 - alpha / 2)
-        p_value = float(2 * noise.sf(abs(best.effect / best.error)))
+        p_value = float(2 * noise.sf(abs(effect / se)))
         return cls(
             status="effect" if p_value < alpha else "no clear effect",
-            method=best.method,
-            effect=best.effect,
-            se=best.error,
+            weights={r.method: float(share) for r, share in zip(passed, w, strict=True)},
+            effect=effect,
+            se=se,
             p_value=p_value,
-            ci_low=float(best.effect - crit * best.error),
-            ci_high=float(best.effect + crit * best.error),
-            detectable=float((crit + noise.ppf(0.8)) * best.error),
+            ci_low=float(effect - crit * se),
+            ci_high=float(effect + crit * se),
+            detectable=float((crit + noise.ppf(0.8)) * se),
             rehearsals=rehearsals,
         )
 
     def __str__(self) -> str:
         if self.status == "no answer":
             return "no answer: every method was wrong about the period before the launch"
+        used = ", ".join(f"{m} {share:.0%}" for m, share in self.weights.items() if share >= 0.005)
         rejected = f"; rejected {', '.join(self.rejected)}" if self.rejected else ""
         return (
             f"{self.status}: {self.effect:+.4g} ({self.ci_low:+.4g} to {self.ci_high:+.4g}), "
-            f"by {self.method}, could detect {self.detectable:.4g}{rejected}"
+            f"from {used}, could detect {self.detectable:.4g}{rejected}"
         )
+
+
+def _blended_error(passed: list[Rehearsal], w: np.ndarray) -> float:
+    """The blend's typical rehearsal error, the worse of the other markets' and these markets'."""
+    if not passed[0].others.size:  # no other markets to learn from, so assume errors don't cancel
+        return float(w @ np.array([r.error for r in passed]))
+    others = sum(share * r.others for share, r in zip(w, passed, strict=True))
+    own = sum(share * r.own for share, r in zip(w, passed, strict=True))
+    return float(np.sqrt(max((others**2).mean(), (own**2).mean())))
 
 
 def pretend_launches(panel: Panel, rounds: int = 4, seed: int = 0) -> list[np.ndarray]:
@@ -147,10 +166,10 @@ def analyze(
     alpha: float = 0.05,
     seed: int = 0,
 ) -> Verdict:
-    """Rehearse every method, then answer with the most accurate one that passed, or don't answer.
+    """Rehearse every method, then blend the ones that passed, or don't answer.
 
-    Assumes the chosen method errs on the real launch about as much as it did in rehearsal: nothing
-    else hit the launch markets at the same time, and the effect didn't leak into the others.
+    Assumes the trusted methods err on the real launch about as much as they did in rehearsal:
+    nothing else hit the launch markets at the same time, and no effect leaked into the others.
     """
     if not methods:
         raise ValueError("need at least one method")

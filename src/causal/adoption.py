@@ -2,7 +2,7 @@
 
 People who opt in were already different. So ask each method about the period before launch, when
 the feature could not have had any effect: a method that finds one there has not removed the
-difference. The most precise method that passes gives the answer, and if none passes, none is given.
+difference. The methods that pass are blended into one answer, and if none passes, none is given.
 
 What this can't see: a difference that first appears at launch, such as users who opted in because
 their need had just changed.
@@ -115,7 +115,7 @@ USER_METHODS: dict[str, UserMethod] = {
 def analyze_adoption(
     data: Adoption, methods: Mapping[str, UserMethod] = USER_METHODS, alpha: float = 0.05
 ) -> Verdict:
-    """Rehearse every method one period early, then answer with the most precise one that passed.
+    """Rehearse every method one period early, then blend the ones that passed.
 
     Needs at least three periods: two before launch and one after.
     Assumes the differences between adopters and others were already there before launch.

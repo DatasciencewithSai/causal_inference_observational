@@ -7,9 +7,9 @@ Randomized A/B testing lives in the sister repo `experimentation_ab_testing`, no
 - Setup: `uv venv .venv && uv pip install -p .venv -e ".[dev]"` (or `pip install -e ".[dev]"`)
 - Test: `.venv/bin/pytest -q`
 - Lint/format: `.venv/bin/ruff check . && .venv/bin/ruff format --check .` (fix with `ruff format .`)
-- Rehearsal scores (about 40 minutes): `uv pip install -p .venv -e ".[ml]"`, then `.venv/bin/python sims/rehearsal.py`.
+- Rehearsal scores (about 50 minutes): `uv pip install -p .venv -e ".[ml]"`, then `.venv/bin/python sims/rehearsal.py`.
   Writes `sims/rehearsal.json` and `demo/data.js`. Numbers in `docs/REHEARSAL.md` come from the JSON.
-- Real-data scores (about 5 minutes): install `.[ml,real]`, then `.venv/bin/python sims/real_data.py`. Writes
+- Real-data scores (about 10 minutes): install `.[ml,real]`, then `.venv/bin/python sims/real_data.py`. Writes
   `sims/real_data.json` and `demo/real.js`. These are a test: don't tune on them.
 
 ## Conventions

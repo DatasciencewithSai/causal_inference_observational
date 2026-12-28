@@ -2,8 +2,9 @@ from dataclasses import replace
 
 import numpy as np
 import pytest
+from scipy import stats
 
-from causal import Adoption, Panel, aipw_ate, analyze, analyze_adoption
+from causal import Adoption, Panel, Rehearsal, Verdict, aipw_ate, analyze, analyze_adoption
 from causal.rehearsal import pretend_launches
 from causal.worlds import ADOPTION_WORLDS, WORLDS, World, surprise
 
@@ -29,8 +30,32 @@ def test_no_answer_when_every_method_fails():
         return float((p.launch_mean - p.others.mean(axis=0))[p.after].mean())
 
     v = analyze(World(size_gap=8).draw(0), {"level_gap": level_gap})
-    assert v.status == "no answer" and v.method is None and np.isnan(v.effect)
+    assert v.status == "no answer" and not v.weights and np.isnan(v.effect)
     assert "no answer" in str(v)
+
+
+def test_blend_uses_only_trusted_methods_and_stays_inside_them():
+    v = analyze(World(effect=1).draw(0))
+    assert sum(v.weights.values()) == pytest.approx(1)
+    assert not set(v.weights) & set(v.rejected)
+    used = [r for r in v.rehearsals if r.method in v.weights]
+    assert min(r.effect for r in used) <= v.effect <= max(r.effect for r in used)
+
+
+def test_interval_is_wider_when_trusted_methods_disagree():
+    def verdict(*effects):
+        errors = np.array([[0.1], [-0.1]])
+        same_record = [Rehearsal(str(e), e, errors, errors[:, 0], 0.1, 0.5, True) for e in effects]
+        return Verdict.from_rehearsals(tuple(same_record), stats.norm, 0.05)
+
+    assert verdict(1.0, 1.0).se == pytest.approx(0.1)
+    assert verdict(0.5, 1.5).effect == pytest.approx(1.0)
+    assert verdict(0.5, 1.5).se == pytest.approx(np.hypot(0.1, 0.5))
+
+
+def test_growth_that_cools_off_rarely_looks_like_an_effect():
+    verdicts = [analyze(WORLDS["chased_growth"].draw(s)) for s in range(20)]
+    assert sum(v.status == "effect" for v in verdicts) <= 3
 
 
 def test_a_same_day_event_is_a_blind_spot():
@@ -62,7 +87,7 @@ def test_hidden_trait_is_caught_and_the_change_version_survives():
     data = replace(ADOPTION_WORLDS["hidden"], effect=0.5).draw(0)
     v = analyze_adoption(data)
     assert not passed(v, "weighting") and not passed(v, "doubly_robust")
-    assert v.method == "doubly_robust_change"
+    assert list(v.weights) == ["doubly_robust_change"]
     assert v.ci_low < 0.5 < v.ci_high
 
 

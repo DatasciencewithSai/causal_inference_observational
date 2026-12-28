@@ -6,7 +6,8 @@
 - [x] Synthetic control, synthetic DiD, and a factor model
 - [x] Dress rehearsal: test every method on the data, reject the ones that fail, pick or refuse
 - [x] Dress rehearsal: check on real data (Uber pickups, LaLonde job training)
-- [ ] Dress rehearsal: launch markets whose growth is slowing down (20% false claims on real data)
+- [x] Dress rehearsal: blend trusted methods, which cuts false claims in fast-growing markets
+- [ ] Dress rehearsal: find real effects more often in fast-growing markets, without more false claims
 - [ ] Dress rehearsal: effect on adopters, not on everyone
 - [ ] Dress rehearsal: staggered launches
 - [ ] Uplift: who to target, scored separately from the average effect

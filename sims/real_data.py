@@ -2,11 +2,12 @@
 
 1. Job training (LaLonde 1986; Dehejia and Wahba 1999): a randomized trial gives the answer. Swap
    its control group for people from national surveys, and see if the rehearsal still gets there.
-2. Uber pickups by New York taxi zone: pretend some zones launched something. Nothing launched, so
-   the true effect is zero, while the trends, dips and noise are real.
+2. Uber pickups across New York City: pretend some zones launched something. Nothing launched, so
+   the true effect is zero, while the trends, dips and noise are real. The 2015 results showed that
+   picking one method fails in fast-growing zones. The 2014 data was first used after the fix.
 
 Writes sims/real_data.json and demo/real.js. Needs the `ml` and `real` extras.
-About 5 minutes on two cores.
+About 10 minutes on two cores.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from rehearsal import ALL_USER_METHODS, answer, compare, rate, score
+from rehearsal import ALL_USER_METHODS, answer, compare, lifted, rate, score
 
 from causal import Adoption, Panel, Verdict, analyze_adoption
 
@@ -36,6 +37,7 @@ EARNINGS = ["re74", "re75", "re78"]
 ZONES, LAUNCHED, BEFORE, AFTER = 24, 4, 70, 14  # the same shape as the simulated launches
 RUNS = 300
 LIFT = float(np.log(1.1))  # a real effect of +10%, on the log scale
+FILES = {2014: "uber_cells_2014.csv", 2015: "uber_zones_2015.csv"}
 PLACED = ("random", "growing", "dipped", "biggest")
 
 
@@ -59,8 +61,8 @@ def job_training() -> dict:
             "people": len(d),
             "trained": int(d["treat"].sum()),
             "status": v.status,
-            "method": v.method,
-            "answer": None if v.method is None else [round(x) for x in answer(v)],
+            "weights": {m: round(share, 3) for m, share in v.weights.items()},
+            "answer": None if not v.weights else [round(x) for x in answer(v)],
             "methods": {
                 r.method: {
                     "effect": round(r.effect),
@@ -74,17 +76,17 @@ def job_training() -> dict:
     return out
 
 
-def zone_pickups() -> np.ndarray:
-    """Log pickups, shape (zones, days)."""
-    with open(HERE.parent / "data" / "uber_zones_2015.csv") as f:
+def pickups(year: int) -> np.ndarray:
+    """Log pickups, shape (markets, days)."""
+    with open(HERE.parent / "data" / FILES[year]) as f:
         rows = list(csv.reader(f))[1:]
     return np.log(np.array([[float(x) for x in row[1:]] for row in rows])).T
 
 
-def pretend_launch(placed: str, seed: int) -> Panel:
+def pretend_launch(year: int, placed: str, seed: int) -> Panel:
     """Draw zones and a date, then choose launch zones the way a team might. Nothing launched."""
     rng = np.random.default_rng([seed, 7])
-    y = zone_pickups()
+    y = pickups(year)
     start = int(rng.integers(0, y.shape[1] - BEFORE - AFTER + 1))
     y = y[rng.permutation(len(y))[:ZONES], start : start + BEFORE + AFTER]
     before = y[:, :BEFORE]
@@ -99,31 +101,27 @@ def pretend_launch(placed: str, seed: int) -> Panel:
     return Panel(y, launched, BEFORE)
 
 
-def zone_run(job: tuple[str, int]) -> tuple[Verdict, dict]:
+def zone_run(job: tuple[int, str, int]) -> tuple[Verdict, dict]:
     return compare(pretend_launch(*job))
 
 
-def uber(pool: ProcessPoolExecutor) -> dict:
+def uber(pool: ProcessPoolExecutor, year: int) -> dict:
     out = {}
     for placed in PLACED:
-        results = list(pool.map(zone_run, [(placed, s) for s in range(RUNS)], chunksize=4))
+        results = list(pool.map(zone_run, [(year, placed, s) for s in range(RUNS)], chunksize=4))
         names = results[0][1]
         nothing = {m: [c[m] for _, c in results] for m in names}
-        # Every method is additive, so a real lift moves each answer and interval by that much
-        lifted = {
-            m: [None if c is None else tuple(x + LIFT for x in c) for c in calls]
-            for m, calls in nothing.items()
-        }
+        lift = {m: [lifted(c, LIFT)[m] for _, c in results] for m in names}
         out[placed] = {
             "no_effect": {m: score(c, 0.0) for m, c in nothing.items()},
-            "lift_10_percent": {m: score(c, LIFT) for m, c in lifted.items()},
-            "chosen": dict(Counter(v.method or "no answer" for v, _ in results)),
+            "lift_10_percent": {m: score(c, LIFT) for m, c in lift.items()},
+            "leading": dict(Counter(next(iter(v.weights), "no answer") for v, _ in results)),
             "passed": {
                 r.method: rate([v.rehearsals[j].passed for v, _ in results])
                 for j, r in enumerate(results[0][0].rehearsals)
             },
         }
-        print(placed, out[placed]["no_effect"]["rehearsal"], flush=True)
+        print(year, placed, out[placed]["no_effect"]["rehearsal"], flush=True)
     return out
 
 
@@ -134,8 +132,11 @@ def for_demo(results: dict) -> str:
         "runs": results["runs"],
         "jobs": results["job_training"],
         "uber": {
-            placed: {m: r["no_effect"][m]["wrong_call"]["rate"] for m in shown}
-            for placed, r in results["uber"].items()
+            year: {
+                placed: {m: r["no_effect"][m]["wrong_call"]["rate"] for m in shown}
+                for placed, r in by_placed.items()
+            }
+            for year, by_placed in results["uber"].items()
         },
     }
     return f"window.REAL = {json.dumps(small, separators=(',', ':'))};\n"
@@ -145,6 +146,10 @@ if __name__ == "__main__":
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     warnings.filterwarnings("ignore")
     with ProcessPoolExecutor() as pool:
-        results = {"runs": RUNS, "job_training": job_training(), "uber": uber(pool)}
+        results = {
+            "runs": RUNS,
+            "job_training": job_training(),
+            "uber": {str(year): uber(pool, year) for year in FILES},
+        }
     (HERE / "real_data.json").write_text(json.dumps(results, indent=1) + "\n")
     (HERE.parent / "demo" / "real.js").write_text(for_demo(results))

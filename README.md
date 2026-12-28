@@ -10,7 +10,7 @@ Sister repos: [experimentation_ab_testing](https://github.com/DatasciencewithSai
 
 When a launch can't be randomized, several methods will each give a confident answer, and they often
 disagree. The **dress rehearsal** tests every method where the true effect is known to be zero, rejects
-the ones that find something anyway, and answers with the most accurate one left. If none is left, it
+the ones that find something anyway, and blends the ones left. If none is left, it
 gives no answer.
 
 ```python
@@ -18,7 +18,7 @@ from causal import Panel, analyze
 
 v = analyze(Panel(y, launched, launch=70))  # y: markets x days; launched: True per market
 print(v)
-# effect: +0.9376 (+0.5701 to +1.305), by did_trend, could detect 0.5187; rejected before_after, did, ...
+# effect: +0.9376 (+0.5701 to +1.305), from did_trend 100%, could detect 0.5187; rejected before_after, did, ...
 ```
 
 - **Demo:** open `demo/index.html`, and keep the `demo` folder together.
@@ -34,7 +34,7 @@ print(v)
 | `causal.counterfactual` | DiD with own trend, synthetic control, synthetic DiD, factor model, structural time series (CausalImpact-style) | In each docstring |
 | `causal.doubly_robust` | AIPW average treatment effect | As propensity scores, but only one of two models must be right |
 | `causal.adoption` | Methods for opt-in features, including double ML through EconML (`ml` extra) | In each docstring |
-| `causal.rehearsal` | Tests all of the above on your data and picks one, or none | Errors at launch look like errors before it |
+| `causal.rehearsal` | Tests all of the above on your data and blends the ones that pass, or refuses | Errors at launch look like errors before it |
 | `causal.worlds` | Simulated launches with a known effect and chosen problems | |
 
 Planned (see [docs/ROADMAP.md](docs/ROADMAP.md)): event-study DiD, market matching,
