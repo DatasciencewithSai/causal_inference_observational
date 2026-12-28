@@ -2,7 +2,7 @@
 
 from causal.adoption import USER_METHODS, Adoption, analyze_adoption
 from causal.counterfactual import METHODS
-from causal.did import diff_in_diff
+from causal.did import diff_in_diff, market_diff_in_diff
 from causal.doubly_robust import aipw_ate
 from causal.panel import Panel
 from causal.propensity import (
@@ -26,6 +26,7 @@ __all__ = [
     "diff_in_diff",
     "ipw_ate",
     "ipw_weights",
+    "market_diff_in_diff",
     "propensity_scores",
     "rehearse",
     "standardized_mean_differences",

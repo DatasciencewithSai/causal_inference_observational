@@ -30,6 +30,7 @@ print(v)
 | Module | Method | Key assumption |
 |---|---|---|
 | `causal.did` | Difference-in-differences (2x2), cluster-robust SEs | Parallel trends |
+| `causal.did` | Market-level difference-in-differences, for launches in few markets | Parallel trends, equally noisy markets |
 | `causal.propensity` | Propensity scores, IPW average treatment effect, covariate balance (SMD) | No unmeasured confounding, overlap |
 | `causal.counterfactual` | DiD with own trend, synthetic control, synthetic DiD, factor model, structural time series (CausalImpact-style) | In each docstring |
 | `causal.doubly_robust` | AIPW average treatment effect | As propensity scores, but only one of two models must be right |
@@ -54,11 +55,15 @@ from causal import (
     ipw_ate,
     propensity_scores,
     ipw_weights,
+    market_diff_in_diff,
     standardized_mean_differences,
 )
 
 # Difference-in-differences on a panel (one row per unit x period)
 diff_in_diff(y, treated=is_treated_group, post=is_after_launch, clusters=unit_id)
+
+# The same for a launch in only a few markets (one row per market x day)
+market_diff_in_diff(y, treated=is_launch_market, post=is_after_launch, markets=market_id)
 
 # Propensity score weighting
 ipw_ate(y, treated, X=covariates)  # ATE with bootstrap CI

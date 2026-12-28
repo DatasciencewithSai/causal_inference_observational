@@ -1,6 +1,7 @@
 # Roadmap
 
 - [x] Difference-in-differences (2x2) with cluster-robust standard errors
+- [x] Market-level DiD interval that holds with few launch markets
 - [x] Propensity scores, IPW ATE with bootstrap CI, SMD balance diagnostics
 - [ ] Event-study / staggered DiD with pre-trend checks
 - [x] Synthetic control, synthetic DiD, and a factor model
