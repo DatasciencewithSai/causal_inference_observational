@@ -22,6 +22,7 @@ print(v)
 ```
 
 - **Demo:** open `demo/index.html`, and keep the `demo` folder together.
+- **Tested on real data:** Uber pickups where nothing launched, and job training with a randomized trial as the answer.
 - **How it works, how well, and what it can't see:** [docs/REHEARSAL.md](docs/REHEARSAL.md).
 
 ## Methods

@@ -49,7 +49,11 @@ def panel_run(job: tuple[str, float, int]) -> tuple[Verdict, dict[str, Call]]:
     recipe = (
         surprise(seed, effect) if world == "surprise" else replace(WORLDS[world], effect=effect)
     )
-    panel = recipe.draw(seed)
+    return compare(recipe.draw(seed))
+
+
+def compare(panel: Panel) -> tuple[Verdict, dict[str, Call]]:
+    """The rehearsal's answer, next to what each method says when used on its own."""
     v = analyze(panel)
     crit = stats.t.ppf(0.975, (~panel.launched).sum() - 1)
     calls: dict[str, Call] = {"rehearsal": answer(v), "textbook_did": textbook_did(panel)}

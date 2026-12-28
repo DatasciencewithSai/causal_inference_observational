@@ -5,7 +5,10 @@
 - [ ] Event-study / staggered DiD with pre-trend checks
 - [x] Synthetic control, synthetic DiD, and a factor model
 - [x] Dress rehearsal: test every method on the data, reject the ones that fail, pick or refuse
-- [ ] Dress rehearsal: staggered launches, and a check on real public data
+- [x] Dress rehearsal: check on real data (Uber pickups, LaLonde job training)
+- [ ] Dress rehearsal: launch markets whose growth is slowing down (20% false claims on real data)
+- [ ] Dress rehearsal: effect on adopters, not on everyone
+- [ ] Dress rehearsal: staggered launches
 - [ ] Uplift: who to target, scored separately from the average effect
 - [ ] Market matching (time-series distance to pick control markets) — see Experimentation_guide notes
 - [ ] Regression discontinuity (local linear, bandwidth selection)

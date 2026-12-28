@@ -52,6 +52,50 @@ markets, and doubly robust estimation for opt-in features. The target for false 
 - Hidden, stable differences between users don't have to ruin a study. The rehearsal rejected every method that
   ignores them and kept the ones that compare each user with their own past.
 
+## On real data
+
+Simulated worlds are ours to choose, so we also ran it where the data is real and the answer is known. Nothing was
+tuned on these results. Reproduce them with `sims/real_data.py`; the numbers are in `sims/real_data.json`.
+
+### Uber pickups: nothing launched, does it say so?
+
+Daily Uber pickups in 101 New York taxi zones, January to June 2015. We pretended that 4 of 24 zones launched
+something, 300 times for each way of choosing the zones. The trends, dips and noise are real, and the true effect is
+zero. The last two columns add a lift of 10% and ask how often it is found.
+
+| Launch zones were | False claims: **rehearsal** | False claims: textbook DiD | False claims: synthetic control | False claims: synthetic DiD | Rehearsal's interval held the truth | Rehearsal found +10% | Synthetic DiD found +10% |
+|---|---|---|---|---|---|---|---|
+| Random zones | 3% | 13% | 5% | 5% | 97% | 75% | 76% |
+| Zones that just dipped | 7% | 55% | 25% | 12% | 93% | 45% | 57% |
+| The biggest zones | 8% | 55% | 95% | 13% | 92% | 45% | 60% |
+| The fastest-growing zones | 20% | 54% | 31% | 24% | 79% | 29% | 82% |
+
+- With textbook DiD, more than half the pretend launches looked real unless zones were picked at random.
+- **Fast-growing zones are still a problem.** False claims are 20%, and a real 10% lift is usually missed. Growth in these
+  zones slowed down. DiD with its own trend passed the rehearsal while growth lasted, then assumed it would go on.
+- **Synthetic DiD on its own is the closest rival.** Its false claims are higher everywhere, but it found the lift more
+  often.
+- The runs reuse the same 181 days, so they are not independent, and these rates are less certain than 300 runs suggests.
+
+### Job training: does it agree with a randomized trial?
+
+In the 1970s, a randomized trial found that job training raised 1978 earnings by $1,794. Since LaLonde (1986),
+researchers have swapped the trial's control group for people from national surveys, to see which methods still get
+there. We rehearsed each method on 1975 earnings, before the training.
+
+| Compared with | Simple difference | Rehearsal's answer | Method it chose | Rejected |
+|---|---|---|---|---|
+| The trial itself | +$1,794 | +$1,632, from +$486 to +$2,779 | Propensity weighting | 0 of 5 |
+| Trained people vs the CPS survey | −$8,498 | +$3,018, from +$1,776 to +$4,260 | Double ML | 3 of 5 |
+| Trained people vs the PSID survey | −$15,205 | +$2,828, from +$1,330 to +$4,327 | Double ML | 2 of 5 |
+
+- The simple difference has the wrong sign, and is rejected both times.
+- The rehearsal gets the right sign, and its interval includes the trial's result. It is still more than $1,000 too high.
+- This is two tests, not a success rate. In the PSID data, doubly robust also passed and says −$722. Double ML was
+  chosen because it was more precise.
+- The trial measures the effect on people who were trained. Our methods average over a wider group, so the two are not
+  strictly the same quantity.
+
 ## What it can't see
 
 - **Anything that starts with the launch:** another change on the same day, or users who opted in because their
@@ -91,6 +135,6 @@ too, so refusing on its own is not new.
 
 ## Not included yet
 
-Staggered launches, uplift (who to target, which is a different question from the average effect), regression
-discontinuity, and a check on real public data. The simulated worlds are ours, so treat the scores as evidence
-that the idea works, not as a promise about your data.
+Staggered launches, uplift (who to target, which is a different question from the average effect), and regression
+discontinuity. Two improvements come straight from the real data: handle growth that slows down, and estimate the
+effect on people who opted in instead of on everyone.

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Causal dress rehearsal</title>
-<meta name="claude:search" content="Interactive causal inference demo on simulated launches. Pick what goes wrong, see which methods get rejected on data where the answer is known to be zero, then reveal the true effect. Compares difference-in-differences, synthetic control, synthetic DiD, factor models, a CausalImpact-style model and double machine learning. Black, white and mint. Also known as a causal method stress test or placebo test sandbox.">
+<meta name="claude:search" content="Interactive causal inference demo on simulated launches. Pick what goes wrong, see which methods get rejected on data where the answer is known to be zero, then reveal the true effect. Compares difference-in-differences, synthetic control, synthetic DiD, factor models, a CausalImpact-style model and double machine learning. Also shows results on real Uber pickups and the LaLonde job training trial. Black, white and mint. Also known as a causal method stress test or placebo test sandbox.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f4f4f4);--mint:#b8f5d0;--line:light-dark(#d9d9d9,#3a3a3a);--soft:light-dark(#595959,#b0b0b0);--bad:light-dark(#c4001d,#ff7a85);--dot:light-dark(#8a8a8a,#8c8c8c)}
@@ -64,6 +64,18 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <div class="bars" id="fb"></div>
 </section>
 
+<section style="border-top:2px solid var(--ink)">
+<h2>On real data</h2>
+<h3>Uber pickups in New York, 2015: nothing launched, but who claims it did?</h3>
+<p id="un"></p>
+<div class="bars" id="ub"></div>
+<p class="soft">Synthetic DiD is the closest rival: more false claims, but it finds a real 10% lift more often. Pickup data: NYC Taxi &amp; Limousine Commission, through <a href="https://github.com/fivethirtyeight/uber-tlc-foil-response">FiveThirtyEight</a>, CC BY 4.0.</p>
+<h3 style="margin-top:20px">Job training in the 1970s: who agrees with the randomized trial?</h3>
+<p id="jn"></p>
+<svg id="jb" role="img" aria-label="Effect of job training on 1978 earnings, by approach"></svg>
+<p class="soft">Two tests, not a success rate. The rehearsal's estimate is still more than $1,000 too high.</p>
+</section>
+
 <section class="dark">
 <h2>What it can't see</h2>
 <p>The rehearsal checks the past. If something new starts on launch day, every method here is fooled, and the rehearsal can't warn you. An effect that leaks into the other markets is hidden the same way: it looks smaller than it is.</p>
@@ -75,10 +87,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <h2>The full scores</h2>
 <p id="n"></p>
 <div class="scroll"><table class="stack"><thead><tr><th>Situation</th><th>Gave an answer</th><th>95% interval held the truth</th><th>False claim, no effect</th><th>Found a +1 effect</th></tr></thead><tbody id="tb"></tbody></table></div>
-<p class="soft">All data is simulated. Market launches are in percentage points of purchase rate; opt-in launches are in sessions per week.</p>
+<p class="soft">These launches are simulated. Market launches are in percentage points of purchase rate; opt-in launches are in sessions per week.</p>
 </section>
 
-<script src="data.js"></script>
+<script src="data.js"></script><script src="real.js"></script>
 <script>
 {
 const D=window.REHEARSAL,$=i=>document.getElementById(i);
@@ -143,6 +155,17 @@ $("bb").innerHTML=rows(["same_day_event","new_need"]);
 $("n").textContent=`Rehearse, then pick: ${D.scores.runs} simulated launches per situation and effect size.`;
 $("tb").innerHTML=[...LAUNCH,...OPT].map(i=>{const a=all(i).effect_0.scores.rehearsal,b=all(i).effect_1.scores.rehearsal,z=q=>q?pc(q.rate):"none";
  return `<tr><td><b>${i==="surprise"?"A random mix of problems":W[i][0]}</b></td>`+[["Gave an answer",z(a.answered)],["95% interval held the truth",`${z(a.covers_truth)} with no effect, ${z(b.covers_truth)} with +1`],["False claim",z(a.wrong_call)],["Found a +1 effect",z(b.says_effect)]].map(([l,v])=>`<td data-l="${l}">${v}</td>`).join("")+"</tr>"}).join("");
+const R=window.REAL,ZN={random:"Random zones",dipped:"Zones that just dipped",biggest:"The biggest zones",growing:"The fastest-growing zones"},usd=x=>(x<0?"−$":"+$")+Math.abs(x).toLocaleString("en-US");
+$("un").textContent=`We pretended 4 of 24 zones launched something, ${R.runs} times for each way of choosing them. The trends and noise are real, and the true effect is zero. The target is 5%. Fast-growing zones are still hard: their growth slowed, so carrying the old trend forward overshoots.`;
+$("ub").innerHTML=Object.keys(ZN).map(i=>`<div class="b"><b>${ZN[i]}</b><div>${["rehearsal","textbook_did","synthetic_control","synthetic_did"].map((m,j)=>bar(R.uber[i][m],j?"":"us",j?M[m]:"Rehearse, then pick")).join("")}</div></div>`).join("");
+const J=R.jobs,truth=J.trial.methods.simple_difference.effect;
+$("jn").textContent=`The trial says training raised yearly earnings by ${usd(truth).slice(1)}. Replace its control group with people from a national survey, and a simple comparison says it cut them.`;
+function jobs(){
+ const s=$("jb"),wd=s.clientWidth,small=wd<560,L=small?0:230,rh=small?58:44,data=[["Survey 1 (CPS), simple difference",J.cps.methods.simple_difference.effect],["Survey 1 (CPS), rehearsal",...J.cps.answer],["Survey 2 (PSID), simple difference",J.psid.methods.simple_difference.effect],["Survey 2 (PSID), rehearsal",...J.psid.answer]],h=data.length*rh+34;
+ s.style.height=h+"px";const X=v=>L+10+(v+16500)/23500*(wd-L-20);
+ s.innerHTML=`<line x1="${X(truth)}" x2="${X(truth)}" y1="22" y2="${h}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/><text x="${X(truth)}" y="14" text-anchor="${small?"end":"middle"}">Trial: ${usd(truth)}</text>`+data.map(([n,v,l,u],i)=>{const y=30+i*rh+(small?34:rh/2),us=l!==undefined;return `<text x="0" y="${small?y-20:y+4}">${n}</text>${us?`<rect x="${X(l)}" y="${y-8}" width="${X(u)-X(l)}" height="16" fill="var(--mint)" stroke="var(--ink)"/>`:""}<circle cx="${X(v)}" cy="${y}" r="5" fill="${us?"#0c0c0c":"var(--bad)"}"/><text x="${us?X(l)-8:X(v)+10}" y="${y+4}" text-anchor="${us?"end":"start"}">${usd(v)}</text>`}).join("");
+}
+const rj=new ResizeObserver(jobs);rj.observe($("jb"));
 const ro=new ResizeObserver(draw);ro.observe($("line"));draw();
 }
 </script>
