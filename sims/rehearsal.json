@@ -1,0 +1,10263 @@
+{
+ "runs": 300,
+ "launch": {
+  "calm": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.977,
+       "ci95": [
+        0.952,
+        0.991
+       ]
+      },
+      "says_effect": {
+       "rate": 0.023,
+       "ci95": [
+        0.009,
+        0.047
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.023,
+       "ci95": [
+        0.009,
+        0.047
+       ]
+      },
+      "average_error": -0.008,
+      "typical_miss": 0.136
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.863,
+       "ci95": [
+        0.819,
+        0.9
+       ]
+      },
+      "says_effect": {
+       "rate": 0.137,
+       "ci95": [
+        0.1,
+        0.181
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.137,
+       "ci95": [
+        0.1,
+        0.181
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.237
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.967,
+       "ci95": [
+        0.94,
+        0.984
+       ]
+      },
+      "says_effect": {
+       "rate": 0.033,
+       "ci95": [
+        0.016,
+        0.06
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.033,
+       "ci95": [
+        0.016,
+        0.06
+       ]
+      },
+      "average_error": 0.008,
+      "typical_miss": 0.417
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.937,
+       "ci95": [
+        0.903,
+        0.961
+       ]
+      },
+      "says_effect": {
+       "rate": 0.063,
+       "ci95": [
+        0.039,
+        0.097
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.063,
+       "ci95": [
+        0.039,
+        0.097
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.237
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "average_error": 0.001,
+      "typical_miss": 0.203
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.957,
+       "ci95": [
+        0.927,
+        0.977
+       ]
+      },
+      "says_effect": {
+       "rate": 0.043,
+       "ci95": [
+        0.023,
+        0.073
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.043,
+       "ci95": [
+        0.023,
+        0.073
+       ]
+      },
+      "average_error": -0.003,
+      "typical_miss": 0.153
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.953,
+       "ci95": [
+        0.923,
+        0.974
+       ]
+      },
+      "says_effect": {
+       "rate": 0.047,
+       "ci95": [
+        0.026,
+        0.077
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.047,
+       "ci95": [
+        0.026,
+        0.077
+       ]
+      },
+      "average_error": -0.009,
+      "typical_miss": 0.152
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "says_effect": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.142
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "average_error": -0.032,
+      "typical_miss": 0.185
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.967,
+       "ci95": [
+        0.939,
+        0.984
+       ]
+      },
+      "says_effect": {
+       "rate": 0.033,
+       "ci95": [
+        0.016,
+        0.06
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.033,
+       "ci95": [
+        0.016,
+        0.06
+       ]
+      },
+      "average_error": -0.008,
+      "typical_miss": 0.144
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "says_effect": {
+       "rate": 0.06,
+       "ci95": [
+        0.036,
+        0.093
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.06,
+       "ci95": [
+        0.036,
+        0.093
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.145
+     }
+    },
+    "leading": {
+     "did_trend": 14,
+     "factor_model": 125,
+     "did": 60,
+     "structural": 17,
+     "synthetic_control": 33,
+     "synthetic_did": 50,
+     "no answer": 1
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.977,
+      "ci95": [
+       0.953,
+       0.991
+      ]
+     },
+     "did": {
+      "rate": 0.92,
+      "ci95": [
+       0.883,
+       0.948
+      ]
+     },
+     "did_trend": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     },
+     "factor_model": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "structural": {
+      "rate": 0.957,
+      "ci95": [
+       0.927,
+       0.977
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.977,
+       "ci95": [
+        0.952,
+        0.991
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.008,
+      "typical_miss": 0.136
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.863,
+       "ci95": [
+        0.819,
+        0.9
+       ]
+      },
+      "says_effect": {
+       "rate": 0.957,
+       "ci95": [
+        0.927,
+        0.977
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.237
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.967,
+       "ci95": [
+        0.94,
+        0.984
+       ]
+      },
+      "says_effect": {
+       "rate": 0.683,
+       "ci95": [
+        0.627,
+        0.736
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.008,
+      "typical_miss": 0.417
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.937,
+       "ci95": [
+        0.903,
+        0.961
+       ]
+      },
+      "says_effect": {
+       "rate": 0.937,
+       "ci95": [
+        0.903,
+        0.961
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.237
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.98,
+       "ci95": [
+        0.957,
+        0.993
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.001,
+      "typical_miss": 0.203
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.957,
+       "ci95": [
+        0.927,
+        0.977
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.003,
+      "typical_miss": 0.153
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.953,
+       "ci95": [
+        0.923,
+        0.974
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.009,
+      "typical_miss": 0.152
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.142
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.993,
+       "ci95": [
+        0.976,
+        0.999
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.032,
+      "typical_miss": 0.185
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.967,
+       "ci95": [
+        0.939,
+        0.984
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.008,
+      "typical_miss": 0.144
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.145
+     }
+    },
+    "leading": {
+     "did_trend": 14,
+     "factor_model": 125,
+     "did": 60,
+     "structural": 17,
+     "synthetic_control": 33,
+     "synthetic_did": 50,
+     "no answer": 1
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.977,
+      "ci95": [
+       0.953,
+       0.991
+      ]
+     },
+     "did": {
+      "rate": 0.92,
+      "ci95": [
+       0.883,
+       0.948
+      ]
+     },
+     "did_trend": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     },
+     "factor_model": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "structural": {
+      "rate": 0.957,
+      "ci95": [
+       0.927,
+       0.977
+      ]
+     }
+    }
+   }
+  },
+  "one_market": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.983,
+       "ci95": [
+        0.962,
+        0.995
+       ]
+      },
+      "says_effect": {
+       "rate": 0.017,
+       "ci95": [
+        0.005,
+        0.038
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.017,
+       "ci95": [
+        0.005,
+        0.038
+       ]
+      },
+      "average_error": -0.01,
+      "typical_miss": 0.255
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.29,
+       "ci95": [
+        0.239,
+        0.345
+       ]
+      },
+      "says_effect": {
+       "rate": 0.71,
+       "ci95": [
+        0.655,
+        0.761
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.71,
+       "ci95": [
+        0.655,
+        0.761
+       ]
+      },
+      "average_error": -0.051,
+      "typical_miss": 0.41
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.953,
+       "ci95": [
+        0.923,
+        0.974
+       ]
+      },
+      "says_effect": {
+       "rate": 0.047,
+       "ci95": [
+        0.026,
+        0.077
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.047,
+       "ci95": [
+        0.026,
+        0.077
+       ]
+      },
+      "average_error": -0.078,
+      "typical_miss": 0.557
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.943,
+       "ci95": [
+        0.911,
+        0.967
+       ]
+      },
+      "says_effect": {
+       "rate": 0.057,
+       "ci95": [
+        0.033,
+        0.089
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.057,
+       "ci95": [
+        0.033,
+        0.089
+       ]
+      },
+      "average_error": -0.051,
+      "typical_miss": 0.41
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.947,
+       "ci95": [
+        0.915,
+        0.969
+       ]
+      },
+      "says_effect": {
+       "rate": 0.053,
+       "ci95": [
+        0.031,
+        0.085
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.053,
+       "ci95": [
+        0.031,
+        0.085
+       ]
+      },
+      "average_error": 0.014,
+      "typical_miss": 0.367
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "average_error": -0.04,
+      "typical_miss": 0.373
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.937,
+       "ci95": [
+        0.903,
+        0.961
+       ]
+      },
+      "says_effect": {
+       "rate": 0.063,
+       "ci95": [
+        0.039,
+        0.097
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.063,
+       "ci95": [
+        0.039,
+        0.097
+       ]
+      },
+      "average_error": -0.013,
+      "typical_miss": 0.277
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "says_effect": {
+       "rate": 0.06,
+       "ci95": [
+        0.036,
+        0.093
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.06,
+       "ci95": [
+        0.036,
+        0.093
+       ]
+      },
+      "average_error": -0.014,
+      "typical_miss": 0.244
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.92,
+       "ci95": [
+        0.883,
+        0.948
+       ]
+      },
+      "says_effect": {
+       "rate": 0.08,
+       "ci95": [
+        0.052,
+        0.117
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.08,
+       "ci95": [
+        0.052,
+        0.117
+       ]
+      },
+      "average_error": -0.016,
+      "typical_miss": 0.333
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.97,
+       "ci95": [
+        0.944,
+        0.986
+       ]
+      },
+      "says_effect": {
+       "rate": 0.03,
+       "ci95": [
+        0.014,
+        0.056
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.03,
+       "ci95": [
+        0.014,
+        0.056
+       ]
+      },
+      "average_error": 0.002,
+      "typical_miss": 0.278
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "average_error": -0.011,
+      "typical_miss": 0.254
+     }
+    },
+    "leading": {
+     "did": 59,
+     "factor_model": 135,
+     "synthetic_control": 11,
+     "synthetic_did": 59,
+     "structural": 20,
+     "did_trend": 14,
+     "before_after": 2
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     },
+     "did": {
+      "rate": 0.923,
+      "ci95": [
+       0.887,
+       0.951
+      ]
+     },
+     "did_trend": {
+      "rate": 0.937,
+      "ci95": [
+       0.903,
+       0.961
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.943,
+      "ci95": [
+       0.911,
+       0.967
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.953,
+      "ci95": [
+       0.923,
+       0.974
+      ]
+     },
+     "factor_model": {
+      "rate": 0.97,
+      "ci95": [
+       0.944,
+       0.986
+      ]
+     },
+     "structural": {
+      "rate": 0.927,
+      "ci95": [
+       0.891,
+       0.953
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.983,
+       "ci95": [
+        0.962,
+        0.995
+       ]
+      },
+      "says_effect": {
+       "rate": 0.877,
+       "ci95": [
+        0.834,
+        0.912
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.01,
+      "typical_miss": 0.255
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.29,
+       "ci95": [
+        0.239,
+        0.345
+       ]
+      },
+      "says_effect": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "average_error": -0.051,
+      "typical_miss": 0.41
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.953,
+       "ci95": [
+        0.923,
+        0.974
+       ]
+      },
+      "says_effect": {
+       "rate": 0.49,
+       "ci95": [
+        0.432,
+        0.548
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.078,
+      "typical_miss": 0.557
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.943,
+       "ci95": [
+        0.911,
+        0.967
+       ]
+      },
+      "says_effect": {
+       "rate": 0.723,
+       "ci95": [
+        0.669,
+        0.773
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.051,
+      "typical_miss": 0.41
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.947,
+       "ci95": [
+        0.915,
+        0.969
+       ]
+      },
+      "says_effect": {
+       "rate": 0.827,
+       "ci95": [
+        0.779,
+        0.868
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.014,
+      "typical_miss": 0.367
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.753,
+       "ci95": [
+        0.701,
+        0.801
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "average_error": -0.04,
+      "typical_miss": 0.373
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.937,
+       "ci95": [
+        0.903,
+        0.961
+       ]
+      },
+      "says_effect": {
+       "rate": 0.923,
+       "ci95": [
+        0.887,
+        0.951
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.013,
+      "typical_miss": 0.277
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "says_effect": {
+       "rate": 0.953,
+       "ci95": [
+        0.923,
+        0.974
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.014,
+      "typical_miss": 0.244
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.92,
+       "ci95": [
+        0.883,
+        0.948
+       ]
+      },
+      "says_effect": {
+       "rate": 0.813,
+       "ci95": [
+        0.765,
+        0.856
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.016,
+      "typical_miss": 0.333
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.97,
+       "ci95": [
+        0.944,
+        0.986
+       ]
+      },
+      "says_effect": {
+       "rate": 0.903,
+       "ci95": [
+        0.864,
+        0.934
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.002,
+      "typical_miss": 0.278
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.963,
+       "ci95": [
+        0.935,
+        0.982
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.011,
+      "typical_miss": 0.254
+     }
+    },
+    "leading": {
+     "did": 59,
+     "factor_model": 135,
+     "synthetic_control": 11,
+     "synthetic_did": 59,
+     "structural": 20,
+     "did_trend": 14,
+     "before_after": 2
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     },
+     "did": {
+      "rate": 0.923,
+      "ci95": [
+       0.887,
+       0.951
+      ]
+     },
+     "did_trend": {
+      "rate": 0.937,
+      "ci95": [
+       0.903,
+       0.961
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.943,
+      "ci95": [
+       0.911,
+       0.967
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.953,
+      "ci95": [
+       0.923,
+       0.974
+      ]
+     },
+     "factor_model": {
+      "rate": 0.97,
+      "ci95": [
+       0.944,
+       0.986
+      ]
+     },
+     "structural": {
+      "rate": 0.927,
+      "ci95": [
+       0.891,
+       0.953
+      ]
+     }
+    }
+   }
+  },
+  "own_trend": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.973,
+       "ci95": [
+        0.948,
+        0.988
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.976,
+       "ci95": [
+        0.951,
+        0.99
+       ]
+      },
+      "says_effect": {
+       "rate": 0.023,
+       "ci95": [
+        0.009,
+        0.047
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.023,
+       "ci95": [
+        0.009,
+        0.047
+       ]
+      },
+      "average_error": 0.043,
+      "typical_miss": 0.245
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 1.793,
+      "typical_miss": 1.805
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "says_effect": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "average_error": 1.794,
+      "typical_miss": 1.835
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "average_error": 1.793,
+      "typical_miss": 1.805
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "average_error": -0.007,
+      "typical_miss": 0.196
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.023,
+       "ci95": [
+        0.009,
+        0.047
+       ]
+      },
+      "says_effect": {
+       "rate": 0.977,
+       "ci95": [
+        0.953,
+        0.991
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.977,
+       "ci95": [
+        0.953,
+        0.991
+       ]
+      },
+      "average_error": 1.407,
+      "typical_miss": 1.457
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "says_effect": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "average_error": 1.367,
+      "typical_miss": 1.468
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.07,
+       "ci95": [
+        0.044,
+        0.105
+       ]
+      },
+      "says_effect": {
+       "rate": 0.93,
+       "ci95": [
+        0.895,
+        0.956
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.93,
+       "ci95": [
+        0.895,
+        0.956
+       ]
+      },
+      "average_error": 1.347,
+      "typical_miss": 1.478
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.627,
+       "ci95": [
+        0.569,
+        0.682
+       ]
+      },
+      "says_effect": {
+       "rate": 0.373,
+       "ci95": [
+        0.318,
+        0.431
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.373,
+       "ci95": [
+        0.318,
+        0.431
+       ]
+      },
+      "average_error": 0.3,
+      "typical_miss": 0.36
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.973,
+       "ci95": [
+        0.948,
+        0.988
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.959,
+       "ci95": [
+        0.929,
+        0.979
+       ]
+      },
+      "says_effect": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "average_error": 0.023,
+      "typical_miss": 0.246
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.097,
+       "ci95": [
+        0.066,
+        0.136
+       ]
+      },
+      "says_effect": {
+       "rate": 0.903,
+       "ci95": [
+        0.864,
+        0.934
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.903,
+       "ci95": [
+        0.864,
+        0.934
+       ]
+      },
+      "average_error": 1.323,
+      "typical_miss": 1.464
+     }
+    },
+    "leading": {
+     "did_trend": 268,
+     "no answer": 8,
+     "structural": 21,
+     "factor_model": 2,
+     "before_after": 1
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.097,
+      "ci95": [
+       0.066,
+       0.136
+      ]
+     },
+     "did": {
+      "rate": 0.003,
+      "ci95": [
+       0.0,
+       0.018
+      ]
+     },
+     "did_trend": {
+      "rate": 0.96,
+      "ci95": [
+       0.931,
+       0.979
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.027,
+      "ci95": [
+       0.012,
+       0.052
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.003,
+      "ci95": [
+       0.0,
+       0.018
+      ]
+     },
+     "factor_model": {
+      "rate": 0.01,
+      "ci95": [
+       0.002,
+       0.029
+      ]
+     },
+     "structural": {
+      "rate": 0.35,
+      "ci95": [
+       0.296,
+       0.407
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.973,
+       "ci95": [
+        0.948,
+        0.988
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.976,
+       "ci95": [
+        0.951,
+        0.99
+       ]
+      },
+      "says_effect": {
+       "rate": 0.957,
+       "ci95": [
+        0.927,
+        0.977
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.043,
+      "typical_miss": 0.245
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.793,
+      "typical_miss": 1.805
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.794,
+      "typical_miss": 1.835
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.793,
+      "typical_miss": 1.805
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.983,
+       "ci95": [
+        0.962,
+        0.995
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.007,
+      "typical_miss": 0.196
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.023,
+       "ci95": [
+        0.009,
+        0.047
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.407,
+      "typical_miss": 1.457
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.367,
+      "typical_miss": 1.468
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.07,
+       "ci95": [
+        0.044,
+        0.105
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.347,
+      "typical_miss": 1.478
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.627,
+       "ci95": [
+        0.569,
+        0.682
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.3,
+      "typical_miss": 0.36
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.973,
+       "ci95": [
+        0.948,
+        0.988
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.959,
+       "ci95": [
+        0.929,
+        0.979
+       ]
+      },
+      "says_effect": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.023,
+      "typical_miss": 0.246
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.097,
+       "ci95": [
+        0.066,
+        0.136
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.323,
+      "typical_miss": 1.464
+     }
+    },
+    "leading": {
+     "did_trend": 268,
+     "no answer": 8,
+     "structural": 21,
+     "factor_model": 2,
+     "before_after": 1
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.097,
+      "ci95": [
+       0.066,
+       0.136
+      ]
+     },
+     "did": {
+      "rate": 0.003,
+      "ci95": [
+       0.0,
+       0.018
+      ]
+     },
+     "did_trend": {
+      "rate": 0.96,
+      "ci95": [
+       0.931,
+       0.979
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.027,
+      "ci95": [
+       0.012,
+       0.052
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.003,
+      "ci95": [
+       0.0,
+       0.018
+      ]
+     },
+     "factor_model": {
+      "rate": 0.01,
+      "ci95": [
+       0.002,
+       0.029
+      ]
+     },
+     "structural": {
+      "rate": 0.35,
+      "ci95": [
+       0.296,
+       0.407
+      ]
+     }
+    }
+   }
+  },
+  "shared_wave": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.76,
+       "ci95": [
+        0.708,
+        0.807
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.825,
+       "ci95": [
+        0.769,
+        0.872
+       ]
+      },
+      "says_effect": {
+       "rate": 0.133,
+       "ci95": [
+        0.097,
+        0.177
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.133,
+       "ci95": [
+        0.097,
+        0.177
+       ]
+      },
+      "average_error": -0.017,
+      "typical_miss": 0.435
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.187,
+       "ci95": [
+        0.144,
+        0.235
+       ]
+      },
+      "says_effect": {
+       "rate": 0.813,
+       "ci95": [
+        0.765,
+        0.856
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.813,
+       "ci95": [
+        0.765,
+        0.856
+       ]
+      },
+      "average_error": -0.015,
+      "typical_miss": 0.982
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.573,
+       "ci95": [
+        0.515,
+        0.63
+       ]
+      },
+      "says_effect": {
+       "rate": 0.427,
+       "ci95": [
+        0.37,
+        0.485
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.427,
+       "ci95": [
+        0.37,
+        0.485
+       ]
+      },
+      "average_error": 0.015,
+      "typical_miss": 1.005
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.233,
+       "ci95": [
+        0.187,
+        0.285
+       ]
+      },
+      "says_effect": {
+       "rate": 0.767,
+       "ci95": [
+        0.715,
+        0.813
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.767,
+       "ci95": [
+        0.715,
+        0.813
+       ]
+      },
+      "average_error": -0.015,
+      "typical_miss": 0.982
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.383,
+       "ci95": [
+        0.328,
+        0.441
+       ]
+      },
+      "says_effect": {
+       "rate": 0.617,
+       "ci95": [
+        0.559,
+        0.672
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.617,
+       "ci95": [
+        0.559,
+        0.672
+       ]
+      },
+      "average_error": 0.006,
+      "typical_miss": 0.741
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.423,
+       "ci95": [
+        0.367,
+        0.481
+       ]
+      },
+      "says_effect": {
+       "rate": 0.577,
+       "ci95": [
+        0.519,
+        0.633
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.577,
+       "ci95": [
+        0.519,
+        0.633
+       ]
+      },
+      "average_error": -0.027,
+      "typical_miss": 0.689
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.567,
+       "ci95": [
+        0.509,
+        0.624
+       ]
+      },
+      "says_effect": {
+       "rate": 0.433,
+       "ci95": [
+        0.376,
+        0.491
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.433,
+       "ci95": [
+        0.376,
+        0.491
+       ]
+      },
+      "average_error": -0.003,
+      "typical_miss": 0.418
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.63,
+       "ci95": [
+        0.573,
+        0.685
+       ]
+      },
+      "says_effect": {
+       "rate": 0.37,
+       "ci95": [
+        0.315,
+        0.427
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.37,
+       "ci95": [
+        0.315,
+        0.427
+       ]
+      },
+      "average_error": 0.0,
+      "typical_miss": 0.295
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.533,
+       "ci95": [
+        0.475,
+        0.591
+       ]
+      },
+      "says_effect": {
+       "rate": 0.467,
+       "ci95": [
+        0.409,
+        0.525
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.467,
+       "ci95": [
+        0.409,
+        0.525
+       ]
+      },
+      "average_error": -0.06,
+      "typical_miss": 0.473
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.76,
+       "ci95": [
+        0.708,
+        0.807
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.772,
+       "ci95": [
+        0.712,
+        0.825
+       ]
+      },
+      "says_effect": {
+       "rate": 0.173,
+       "ci95": [
+        0.132,
+        0.221
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.173,
+       "ci95": [
+        0.132,
+        0.221
+       ]
+      },
+      "average_error": -0.021,
+      "typical_miss": 0.436
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.49,
+       "ci95": [
+        0.432,
+        0.548
+       ]
+      },
+      "says_effect": {
+       "rate": 0.51,
+       "ci95": [
+        0.452,
+        0.568
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.51,
+       "ci95": [
+        0.452,
+        0.568
+       ]
+      },
+      "average_error": -0.019,
+      "typical_miss": 0.457
+     }
+    },
+    "leading": {
+     "factor_model": 106,
+     "no answer": 72,
+     "before_after": 27,
+     "structural": 39,
+     "synthetic_did": 24,
+     "did_trend": 8,
+     "did": 7,
+     "synthetic_control": 17
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.447,
+      "ci95": [
+       0.39,
+       0.505
+      ]
+     },
+     "did": {
+      "rate": 0.057,
+      "ci95": [
+       0.033,
+       0.089
+      ]
+     },
+     "did_trend": {
+      "rate": 0.143,
+      "ci95": [
+       0.106,
+       0.188
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.22,
+      "ci95": [
+       0.174,
+       0.271
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.323,
+      "ci95": [
+       0.271,
+       0.379
+      ]
+     },
+     "factor_model": {
+      "rate": 0.46,
+      "ci95": [
+       0.403,
+       0.518
+      ]
+     },
+     "structural": {
+      "rate": 0.343,
+      "ci95": [
+       0.29,
+       0.4
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.76,
+       "ci95": [
+        0.708,
+        0.807
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.825,
+       "ci95": [
+        0.769,
+        0.872
+       ]
+      },
+      "says_effect": {
+       "rate": 0.653,
+       "ci95": [
+        0.597,
+        0.707
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.017,
+      "typical_miss": 0.435
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.187,
+       "ci95": [
+        0.144,
+        0.235
+       ]
+      },
+      "says_effect": {
+       "rate": 0.83,
+       "ci95": [
+        0.783,
+        0.871
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.063,
+       "ci95": [
+        0.039,
+        0.097
+       ]
+      },
+      "average_error": -0.015,
+      "typical_miss": 0.982
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.573,
+       "ci95": [
+        0.515,
+        0.63
+       ]
+      },
+      "says_effect": {
+       "rate": 0.687,
+       "ci95": [
+        0.631,
+        0.739
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.047,
+       "ci95": [
+        0.026,
+        0.077
+       ]
+      },
+      "average_error": 0.015,
+      "typical_miss": 1.005
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.233,
+       "ci95": [
+        0.187,
+        0.285
+       ]
+      },
+      "says_effect": {
+       "rate": 0.83,
+       "ci95": [
+        0.783,
+        0.871
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.057,
+       "ci95": [
+        0.033,
+        0.089
+       ]
+      },
+      "average_error": -0.015,
+      "typical_miss": 0.982
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.383,
+       "ci95": [
+        0.328,
+        0.441
+       ]
+      },
+      "says_effect": {
+       "rate": 0.84,
+       "ci95": [
+        0.794,
+        0.88
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.02,
+       "ci95": [
+        0.007,
+        0.043
+       ]
+      },
+      "average_error": 0.006,
+      "typical_miss": 0.741
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.423,
+       "ci95": [
+        0.367,
+        0.481
+       ]
+      },
+      "says_effect": {
+       "rate": 0.907,
+       "ci95": [
+        0.868,
+        0.937
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "average_error": -0.027,
+      "typical_miss": 0.689
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.567,
+       "ci95": [
+        0.509,
+        0.624
+       ]
+      },
+      "says_effect": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.003,
+      "typical_miss": 0.418
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.63,
+       "ci95": [
+        0.573,
+        0.685
+       ]
+      },
+      "says_effect": {
+       "rate": 0.98,
+       "ci95": [
+        0.957,
+        0.993
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.0,
+      "typical_miss": 0.295
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.533,
+       "ci95": [
+        0.475,
+        0.591
+       ]
+      },
+      "says_effect": {
+       "rate": 0.877,
+       "ci95": [
+        0.834,
+        0.912
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.06,
+      "typical_miss": 0.473
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.76,
+       "ci95": [
+        0.708,
+        0.807
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.772,
+       "ci95": [
+        0.712,
+        0.825
+       ]
+      },
+      "says_effect": {
+       "rate": 0.66,
+       "ci95": [
+        0.603,
+        0.713
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.021,
+      "typical_miss": 0.436
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.49,
+       "ci95": [
+        0.432,
+        0.548
+       ]
+      },
+      "says_effect": {
+       "rate": 0.947,
+       "ci95": [
+        0.915,
+        0.969
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.01,
+       "ci95": [
+        0.002,
+        0.029
+       ]
+      },
+      "average_error": -0.019,
+      "typical_miss": 0.457
+     }
+    },
+    "leading": {
+     "factor_model": 106,
+     "no answer": 72,
+     "before_after": 27,
+     "structural": 39,
+     "synthetic_did": 24,
+     "did_trend": 8,
+     "did": 7,
+     "synthetic_control": 17
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.447,
+      "ci95": [
+       0.39,
+       0.505
+      ]
+     },
+     "did": {
+      "rate": 0.057,
+      "ci95": [
+       0.033,
+       0.089
+      ]
+     },
+     "did_trend": {
+      "rate": 0.143,
+      "ci95": [
+       0.106,
+       0.188
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.22,
+      "ci95": [
+       0.174,
+       0.271
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.323,
+      "ci95": [
+       0.271,
+       0.379
+      ]
+     },
+     "factor_model": {
+      "rate": 0.46,
+      "ci95": [
+       0.403,
+       0.518
+      ]
+     },
+     "structural": {
+      "rate": 0.343,
+      "ci95": [
+       0.29,
+       0.4
+      ]
+     }
+    }
+   }
+  },
+  "unlike_others": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.92,
+       "ci95": [
+        0.883,
+        0.948
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.895,
+       "ci95": [
+        0.853,
+        0.928
+       ]
+      },
+      "says_effect": {
+       "rate": 0.097,
+       "ci95": [
+        0.066,
+        0.136
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.097,
+       "ci95": [
+        0.066,
+        0.136
+       ]
+      },
+      "average_error": -0.043,
+      "typical_miss": 0.35
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.327,
+       "ci95": [
+        0.274,
+        0.383
+       ]
+      },
+      "says_effect": {
+       "rate": 0.673,
+       "ci95": [
+        0.617,
+        0.726
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.673,
+       "ci95": [
+        0.617,
+        0.726
+       ]
+      },
+      "average_error": -0.03,
+      "typical_miss": 0.668
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.63,
+       "ci95": [
+        0.573,
+        0.685
+       ]
+      },
+      "says_effect": {
+       "rate": 0.37,
+       "ci95": [
+        0.315,
+        0.427
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.37,
+       "ci95": [
+        0.315,
+        0.427
+       ]
+      },
+      "average_error": -0.019,
+      "typical_miss": 0.77
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.373,
+       "ci95": [
+        0.318,
+        0.431
+       ]
+      },
+      "says_effect": {
+       "rate": 0.627,
+       "ci95": [
+        0.569,
+        0.682
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.627,
+       "ci95": [
+        0.569,
+        0.682
+       ]
+      },
+      "average_error": -0.03,
+      "typical_miss": 0.668
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.577,
+       "ci95": [
+        0.519,
+        0.633
+       ]
+      },
+      "says_effect": {
+       "rate": 0.423,
+       "ci95": [
+        0.367,
+        0.481
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.423,
+       "ci95": [
+        0.367,
+        0.481
+       ]
+      },
+      "average_error": -0.02,
+      "typical_miss": 0.502
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "says_effect": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "average_error": 3.925,
+      "typical_miss": 4.146
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.747,
+       "ci95": [
+        0.693,
+        0.795
+       ]
+      },
+      "says_effect": {
+       "rate": 0.253,
+       "ci95": [
+        0.205,
+        0.307
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.253,
+       "ci95": [
+        0.205,
+        0.307
+       ]
+      },
+      "average_error": -0.022,
+      "typical_miss": 0.29
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.807,
+       "ci95": [
+        0.757,
+        0.85
+       ]
+      },
+      "says_effect": {
+       "rate": 0.193,
+       "ci95": [
+        0.15,
+        0.243
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.193,
+       "ci95": [
+        0.15,
+        0.243
+       ]
+      },
+      "average_error": -0.02,
+      "typical_miss": 0.216
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.717,
+       "ci95": [
+        0.662,
+        0.767
+       ]
+      },
+      "says_effect": {
+       "rate": 0.283,
+       "ci95": [
+        0.233,
+        0.338
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.283,
+       "ci95": [
+        0.233,
+        0.338
+       ]
+      },
+      "average_error": -0.041,
+      "typical_miss": 0.348
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.92,
+       "ci95": [
+        0.883,
+        0.948
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.862,
+       "ci95": [
+        0.816,
+        0.901
+       ]
+      },
+      "says_effect": {
+       "rate": 0.127,
+       "ci95": [
+        0.091,
+        0.17
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.127,
+       "ci95": [
+        0.091,
+        0.17
+       ]
+      },
+      "average_error": -0.052,
+      "typical_miss": 0.357
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.64,
+       "ci95": [
+        0.583,
+        0.694
+       ]
+      },
+      "says_effect": {
+       "rate": 0.36,
+       "ci95": [
+        0.306,
+        0.417
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.36,
+       "ci95": [
+        0.306,
+        0.417
+       ]
+      },
+      "average_error": 0.562,
+      "typical_miss": 1.632
+     }
+    },
+    "leading": {
+     "did": 15,
+     "structural": 36,
+     "factor_model": 144,
+     "did_trend": 26,
+     "no answer": 24,
+     "synthetic_did": 37,
+     "before_after": 18
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.71,
+      "ci95": [
+       0.655,
+       0.761
+      ]
+     },
+     "did": {
+      "rate": 0.237,
+      "ci95": [
+       0.19,
+       0.289
+      ]
+     },
+     "did_trend": {
+      "rate": 0.423,
+      "ci95": [
+       0.367,
+       0.481
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.563,
+      "ci95": [
+       0.505,
+       0.62
+      ]
+     },
+     "factor_model": {
+      "rate": 0.72,
+      "ci95": [
+       0.666,
+       0.77
+      ]
+     },
+     "structural": {
+      "rate": 0.597,
+      "ci95": [
+       0.539,
+       0.653
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.92,
+       "ci95": [
+        0.883,
+        0.948
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.895,
+       "ci95": [
+        0.853,
+        0.928
+       ]
+      },
+      "says_effect": {
+       "rate": 0.857,
+       "ci95": [
+        0.812,
+        0.894
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "average_error": -0.043,
+      "typical_miss": 0.35
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.327,
+       "ci95": [
+        0.274,
+        0.383
+       ]
+      },
+      "says_effect": {
+       "rate": 0.86,
+       "ci95": [
+        0.816,
+        0.897
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "average_error": -0.03,
+      "typical_miss": 0.668
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.63,
+       "ci95": [
+        0.573,
+        0.685
+       ]
+      },
+      "says_effect": {
+       "rate": 0.627,
+       "ci95": [
+        0.569,
+        0.682
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.01,
+       "ci95": [
+        0.002,
+        0.029
+       ]
+      },
+      "average_error": -0.019,
+      "typical_miss": 0.77
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.373,
+       "ci95": [
+        0.318,
+        0.431
+       ]
+      },
+      "says_effect": {
+       "rate": 0.83,
+       "ci95": [
+        0.783,
+        0.871
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.01,
+       "ci95": [
+        0.002,
+        0.029
+       ]
+      },
+      "average_error": -0.03,
+      "typical_miss": 0.668
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.577,
+       "ci95": [
+        0.519,
+        0.633
+       ]
+      },
+      "says_effect": {
+       "rate": 0.863,
+       "ci95": [
+        0.819,
+        0.9
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.02,
+      "typical_miss": 0.502
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 3.925,
+      "typical_miss": 4.146
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.747,
+       "ci95": [
+        0.693,
+        0.795
+       ]
+      },
+      "says_effect": {
+       "rate": 0.977,
+       "ci95": [
+        0.953,
+        0.991
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.022,
+      "typical_miss": 0.29
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.807,
+       "ci95": [
+        0.757,
+        0.85
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.02,
+      "typical_miss": 0.216
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.717,
+       "ci95": [
+        0.662,
+        0.767
+       ]
+      },
+      "says_effect": {
+       "rate": 0.943,
+       "ci95": [
+        0.911,
+        0.967
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.041,
+      "typical_miss": 0.348
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.92,
+       "ci95": [
+        0.883,
+        0.948
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.862,
+       "ci95": [
+        0.816,
+        0.901
+       ]
+      },
+      "says_effect": {
+       "rate": 0.87,
+       "ci95": [
+        0.827,
+        0.906
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "average_error": -0.052,
+      "typical_miss": 0.357
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.64,
+       "ci95": [
+        0.583,
+        0.694
+       ]
+      },
+      "says_effect": {
+       "rate": 0.983,
+       "ci95": [
+        0.962,
+        0.995
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.562,
+      "typical_miss": 1.632
+     }
+    },
+    "leading": {
+     "did": 15,
+     "structural": 36,
+     "factor_model": 144,
+     "did_trend": 26,
+     "no answer": 24,
+     "synthetic_did": 37,
+     "before_after": 18
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.71,
+      "ci95": [
+       0.655,
+       0.761
+      ]
+     },
+     "did": {
+      "rate": 0.237,
+      "ci95": [
+       0.19,
+       0.289
+      ]
+     },
+     "did_trend": {
+      "rate": 0.423,
+      "ci95": [
+       0.367,
+       0.481
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.563,
+      "ci95": [
+       0.505,
+       0.62
+      ]
+     },
+     "factor_model": {
+      "rate": 0.72,
+      "ci95": [
+       0.666,
+       0.77
+      ]
+     },
+     "structural": {
+      "rate": 0.597,
+      "ci95": [
+       0.539,
+       0.653
+      ]
+     }
+    }
+   }
+  },
+  "dip_before": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.76,
+       "ci95": [
+        0.708,
+        0.807
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.868,
+       "ci95": [
+        0.818,
+        0.909
+       ]
+      },
+      "says_effect": {
+       "rate": 0.1,
+       "ci95": [
+        0.068,
+        0.14
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.1,
+       "ci95": [
+        0.068,
+        0.14
+       ]
+      },
+      "average_error": 0.418,
+      "typical_miss": 0.552
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.693,
+       "ci95": [
+        0.638,
+        0.745
+       ]
+      },
+      "says_effect": {
+       "rate": 0.307,
+       "ci95": [
+        0.255,
+        0.362
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.307,
+       "ci95": [
+        0.255,
+        0.362
+       ]
+      },
+      "average_error": 0.158,
+      "typical_miss": 0.244
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.917,
+       "ci95": [
+        0.879,
+        0.945
+       ]
+      },
+      "says_effect": {
+       "rate": 0.083,
+       "ci95": [
+        0.055,
+        0.121
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.083,
+       "ci95": [
+        0.055,
+        0.121
+       ]
+      },
+      "average_error": 0.141,
+      "typical_miss": 0.403
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.807,
+       "ci95": [
+        0.757,
+        0.85
+       ]
+      },
+      "says_effect": {
+       "rate": 0.193,
+       "ci95": [
+        0.15,
+        0.243
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.193,
+       "ci95": [
+        0.15,
+        0.243
+       ]
+      },
+      "average_error": 0.158,
+      "typical_miss": 0.244
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.12,
+       "ci95": [
+        0.085,
+        0.162
+       ]
+      },
+      "says_effect": {
+       "rate": 0.88,
+       "ci95": [
+        0.838,
+        0.915
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.88,
+       "ci95": [
+        0.838,
+        0.915
+       ]
+      },
+      "average_error": 0.634,
+      "typical_miss": 0.66
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.583,
+       "ci95": [
+        0.525,
+        0.64
+       ]
+      },
+      "says_effect": {
+       "rate": 0.417,
+       "ci95": [
+        0.36,
+        0.475
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.417,
+       "ci95": [
+        0.36,
+        0.475
+       ]
+      },
+      "average_error": 0.245,
+      "typical_miss": 0.325
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.483,
+       "ci95": [
+        0.426,
+        0.541
+       ]
+      },
+      "says_effect": {
+       "rate": 0.517,
+       "ci95": [
+        0.459,
+        0.574
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.517,
+       "ci95": [
+        0.459,
+        0.574
+       ]
+      },
+      "average_error": 0.35,
+      "typical_miss": 0.482
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.58,
+       "ci95": [
+        0.522,
+        0.636
+       ]
+      },
+      "says_effect": {
+       "rate": 0.42,
+       "ci95": [
+        0.364,
+        0.478
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.42,
+       "ci95": [
+        0.364,
+        0.478
+       ]
+      },
+      "average_error": 0.245,
+      "typical_miss": 0.325
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 1.468,
+      "typical_miss": 1.484
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.76,
+       "ci95": [
+        0.708,
+        0.807
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.789,
+       "ci95": [
+        0.731,
+        0.841
+       ]
+      },
+      "says_effect": {
+       "rate": 0.16,
+       "ci95": [
+        0.12,
+        0.206
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.16,
+       "ci95": [
+        0.12,
+        0.206
+       ]
+      },
+      "average_error": 0.435,
+      "typical_miss": 0.601
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.59,
+       "ci95": [
+        0.532,
+        0.646
+       ]
+      },
+      "says_effect": {
+       "rate": 0.41,
+       "ci95": [
+        0.354,
+        0.468
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.41,
+       "ci95": [
+        0.354,
+        0.468
+       ]
+      },
+      "average_error": 0.259,
+      "typical_miss": 0.373
+     }
+    },
+    "leading": {
+     "did": 18,
+     "did_trend": 34,
+     "before_after": 135,
+     "synthetic_did": 11,
+     "no answer": 72,
+     "structural": 18,
+     "synthetic_control": 9,
+     "factor_model": 3
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.703,
+      "ci95": [
+       0.648,
+       0.754
+      ]
+     },
+     "did": {
+      "rate": 0.137,
+      "ci95": [
+       0.1,
+       0.181
+      ]
+     },
+     "did_trend": {
+      "rate": 0.22,
+      "ci95": [
+       0.174,
+       0.271
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.077,
+      "ci95": [
+       0.049,
+       0.113
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.087,
+      "ci95": [
+       0.057,
+       0.124
+      ]
+     },
+     "factor_model": {
+      "rate": 0.033,
+      "ci95": [
+       0.016,
+       0.06
+      ]
+     },
+     "structural": {
+      "rate": 0.117,
+      "ci95": [
+       0.083,
+       0.159
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.76,
+       "ci95": [
+        0.708,
+        0.807
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.868,
+       "ci95": [
+        0.818,
+        0.909
+       ]
+      },
+      "says_effect": {
+       "rate": 0.587,
+       "ci95": [
+        0.529,
+        0.643
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.418,
+      "typical_miss": 0.552
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.693,
+       "ci95": [
+        0.638,
+        0.745
+       ]
+      },
+      "says_effect": {
+       "rate": 0.983,
+       "ci95": [
+        0.962,
+        0.995
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.158,
+      "typical_miss": 0.244
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.917,
+       "ci95": [
+        0.879,
+        0.945
+       ]
+      },
+      "says_effect": {
+       "rate": 0.767,
+       "ci95": [
+        0.715,
+        0.813
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.141,
+      "typical_miss": 0.403
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.807,
+       "ci95": [
+        0.757,
+        0.85
+       ]
+      },
+      "says_effect": {
+       "rate": 0.97,
+       "ci95": [
+        0.944,
+        0.986
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.158,
+      "typical_miss": 0.244
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.12,
+       "ci95": [
+        0.085,
+        0.162
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.634,
+      "typical_miss": 0.66
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.583,
+       "ci95": [
+        0.525,
+        0.64
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.245,
+      "typical_miss": 0.325
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.483,
+       "ci95": [
+        0.426,
+        0.541
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.35,
+      "typical_miss": 0.482
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.58,
+       "ci95": [
+        0.522,
+        0.636
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.245,
+      "typical_miss": 0.325
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.468,
+      "typical_miss": 1.484
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.76,
+       "ci95": [
+        0.708,
+        0.807
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.789,
+       "ci95": [
+        0.731,
+        0.841
+       ]
+      },
+      "says_effect": {
+       "rate": 0.587,
+       "ci95": [
+        0.529,
+        0.643
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.435,
+      "typical_miss": 0.601
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.59,
+       "ci95": [
+        0.532,
+        0.646
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.259,
+      "typical_miss": 0.373
+     }
+    },
+    "leading": {
+     "did": 18,
+     "did_trend": 34,
+     "before_after": 135,
+     "synthetic_did": 11,
+     "no answer": 72,
+     "structural": 18,
+     "synthetic_control": 9,
+     "factor_model": 3
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.703,
+      "ci95": [
+       0.648,
+       0.754
+      ]
+     },
+     "did": {
+      "rate": 0.137,
+      "ci95": [
+       0.1,
+       0.181
+      ]
+     },
+     "did_trend": {
+      "rate": 0.22,
+      "ci95": [
+       0.174,
+       0.271
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.077,
+      "ci95": [
+       0.049,
+       0.113
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.087,
+      "ci95": [
+       0.057,
+       0.124
+      ]
+     },
+     "factor_model": {
+      "rate": 0.033,
+      "ci95": [
+       0.016,
+       0.06
+      ]
+     },
+     "structural": {
+      "rate": 0.117,
+      "ci95": [
+       0.083,
+       0.159
+      ]
+     }
+    }
+   }
+  },
+  "chased_growth": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.972,
+       "ci95": [
+        0.946,
+        0.988
+       ]
+      },
+      "says_effect": {
+       "rate": 0.027,
+       "ci95": [
+        0.012,
+        0.052
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.027,
+       "ci95": [
+        0.012,
+        0.052
+       ]
+      },
+      "average_error": -0.056,
+      "typical_miss": 0.329
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.06,
+       "ci95": [
+        0.036,
+        0.093
+       ]
+      },
+      "says_effect": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "average_error": 1.659,
+      "typical_miss": 1.737
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.483,
+       "ci95": [
+        0.426,
+        0.541
+       ]
+      },
+      "says_effect": {
+       "rate": 0.517,
+       "ci95": [
+        0.459,
+        0.574
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.517,
+       "ci95": [
+        0.459,
+        0.574
+       ]
+      },
+      "average_error": 1.347,
+      "typical_miss": 1.473
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.193,
+       "ci95": [
+        0.15,
+        0.243
+       ]
+      },
+      "says_effect": {
+       "rate": 0.807,
+       "ci95": [
+        0.757,
+        0.85
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.807,
+       "ci95": [
+        0.757,
+        0.85
+       ]
+      },
+      "average_error": 1.659,
+      "typical_miss": 1.737
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.853,
+       "ci95": [
+        0.808,
+        0.891
+       ]
+      },
+      "says_effect": {
+       "rate": 0.147,
+       "ci95": [
+        0.109,
+        0.192
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.147,
+       "ci95": [
+        0.109,
+        0.192
+       ]
+      },
+      "average_error": -0.316,
+      "typical_miss": 0.484
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.403,
+       "ci95": [
+        0.347,
+        0.461
+       ]
+      },
+      "says_effect": {
+       "rate": 0.597,
+       "ci95": [
+        0.539,
+        0.653
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.597,
+       "ci95": [
+        0.539,
+        0.653
+       ]
+      },
+      "average_error": 0.822,
+      "typical_miss": 1.02
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.823,
+       "ci95": [
+        0.775,
+        0.865
+       ]
+      },
+      "says_effect": {
+       "rate": 0.177,
+       "ci95": [
+        0.135,
+        0.225
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.177,
+       "ci95": [
+        0.135,
+        0.225
+       ]
+      },
+      "average_error": 0.211,
+      "typical_miss": 0.389
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.823,
+       "ci95": [
+        0.775,
+        0.865
+       ]
+      },
+      "says_effect": {
+       "rate": 0.177,
+       "ci95": [
+        0.135,
+        0.225
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.177,
+       "ci95": [
+        0.135,
+        0.225
+       ]
+      },
+      "average_error": 0.019,
+      "typical_miss": 0.393
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.93,
+       "ci95": [
+        0.895,
+        0.956
+       ]
+      },
+      "says_effect": {
+       "rate": 0.07,
+       "ci95": [
+        0.044,
+        0.105
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.07,
+       "ci95": [
+        0.044,
+        0.105
+       ]
+      },
+      "average_error": 0.13,
+      "typical_miss": 0.279
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.889,
+       "ci95": [
+        0.847,
+        0.923
+       ]
+      },
+      "says_effect": {
+       "rate": 0.107,
+       "ci95": [
+        0.074,
+        0.147
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.107,
+       "ci95": [
+        0.074,
+        0.147
+       ]
+      },
+      "average_error": -0.049,
+      "typical_miss": 0.388
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.847,
+       "ci95": [
+        0.801,
+        0.886
+       ]
+      },
+      "says_effect": {
+       "rate": 0.153,
+       "ci95": [
+        0.114,
+        0.199
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.153,
+       "ci95": [
+        0.114,
+        0.199
+       ]
+      },
+      "average_error": 0.156,
+      "typical_miss": 0.347
+     }
+    },
+    "leading": {
+     "did_trend": 123,
+     "structural": 108,
+     "factor_model": 50,
+     "no answer": 12,
+     "synthetic_did": 4,
+     "before_after": 3
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.4,
+      "ci95": [
+       0.344,
+       0.458
+      ]
+     },
+     "did": {
+      "rate": 0.027,
+      "ci95": [
+       0.012,
+       0.052
+      ]
+     },
+     "did_trend": {
+      "rate": 0.913,
+      "ci95": [
+       0.876,
+       0.943
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.15,
+      "ci95": [
+       0.112,
+       0.196
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.34,
+      "ci95": [
+       0.287,
+       0.397
+      ]
+     },
+     "factor_model": {
+      "rate": 0.667,
+      "ci95": [
+       0.61,
+       0.72
+      ]
+     },
+     "structural": {
+      "rate": 0.72,
+      "ci95": [
+       0.666,
+       0.77
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.972,
+       "ci95": [
+        0.946,
+        0.988
+       ]
+      },
+      "says_effect": {
+       "rate": 0.663,
+       "ci95": [
+        0.607,
+        0.717
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.056,
+      "typical_miss": 0.329
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.06,
+       "ci95": [
+        0.036,
+        0.093
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.659,
+      "typical_miss": 1.737
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.483,
+       "ci95": [
+        0.426,
+        0.541
+       ]
+      },
+      "says_effect": {
+       "rate": 0.85,
+       "ci95": [
+        0.804,
+        0.888
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.347,
+      "typical_miss": 1.473
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.193,
+       "ci95": [
+        0.15,
+        0.243
+       ]
+      },
+      "says_effect": {
+       "rate": 0.977,
+       "ci95": [
+        0.953,
+        0.991
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.659,
+      "typical_miss": 1.737
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.853,
+       "ci95": [
+        0.808,
+        0.891
+       ]
+      },
+      "says_effect": {
+       "rate": 0.463,
+       "ci95": [
+        0.406,
+        0.522
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.316,
+      "typical_miss": 0.484
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.403,
+       "ci95": [
+        0.347,
+        0.461
+       ]
+      },
+      "says_effect": {
+       "rate": 0.963,
+       "ci95": [
+        0.935,
+        0.982
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.822,
+      "typical_miss": 1.02
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.823,
+       "ci95": [
+        0.775,
+        0.865
+       ]
+      },
+      "says_effect": {
+       "rate": 0.967,
+       "ci95": [
+        0.94,
+        0.984
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.211,
+      "typical_miss": 0.389
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.823,
+       "ci95": [
+        0.775,
+        0.865
+       ]
+      },
+      "says_effect": {
+       "rate": 0.847,
+       "ci95": [
+        0.801,
+        0.886
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "average_error": 0.019,
+      "typical_miss": 0.393
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.93,
+       "ci95": [
+        0.895,
+        0.956
+       ]
+      },
+      "says_effect": {
+       "rate": 0.98,
+       "ci95": [
+        0.957,
+        0.993
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.13,
+      "typical_miss": 0.279
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.889,
+       "ci95": [
+        0.847,
+        0.923
+       ]
+      },
+      "says_effect": {
+       "rate": 0.753,
+       "ci95": [
+        0.701,
+        0.801
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.049,
+      "typical_miss": 0.388
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.847,
+       "ci95": [
+        0.801,
+        0.886
+       ]
+      },
+      "says_effect": {
+       "rate": 0.963,
+       "ci95": [
+        0.935,
+        0.982
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.156,
+      "typical_miss": 0.347
+     }
+    },
+    "leading": {
+     "did_trend": 123,
+     "structural": 108,
+     "factor_model": 50,
+     "no answer": 12,
+     "synthetic_did": 4,
+     "before_after": 3
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.4,
+      "ci95": [
+       0.344,
+       0.458
+      ]
+     },
+     "did": {
+      "rate": 0.027,
+      "ci95": [
+       0.012,
+       0.052
+      ]
+     },
+     "did_trend": {
+      "rate": 0.913,
+      "ci95": [
+       0.876,
+       0.943
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.15,
+      "ci95": [
+       0.112,
+       0.196
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.34,
+      "ci95": [
+       0.287,
+       0.397
+      ]
+     },
+     "factor_model": {
+      "rate": 0.667,
+      "ci95": [
+       0.61,
+       0.72
+      ]
+     },
+     "structural": {
+      "rate": 0.72,
+      "ci95": [
+       0.666,
+       0.77
+      ]
+     }
+    }
+   }
+  },
+  "leak": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.983,
+       "ci95": [
+        0.962,
+        0.995
+       ]
+      },
+      "says_effect": {
+       "rate": 0.017,
+       "ci95": [
+        0.005,
+        0.038
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.017,
+       "ci95": [
+        0.005,
+        0.038
+       ]
+      },
+      "average_error": -0.004,
+      "typical_miss": 0.134
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.88,
+       "ci95": [
+        0.838,
+        0.915
+       ]
+      },
+      "says_effect": {
+       "rate": 0.12,
+       "ci95": [
+        0.085,
+        0.162
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.12,
+       "ci95": [
+        0.085,
+        0.162
+       ]
+      },
+      "average_error": -0.004,
+      "typical_miss": 0.187
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.973,
+       "ci95": [
+        0.948,
+        0.988
+       ]
+      },
+      "says_effect": {
+       "rate": 0.027,
+       "ci95": [
+        0.012,
+        0.052
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.027,
+       "ci95": [
+        0.012,
+        0.052
+       ]
+      },
+      "average_error": -0.014,
+      "typical_miss": 0.377
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.977,
+       "ci95": [
+        0.953,
+        0.991
+       ]
+      },
+      "says_effect": {
+       "rate": 0.023,
+       "ci95": [
+        0.009,
+        0.047
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.023,
+       "ci95": [
+        0.009,
+        0.047
+       ]
+      },
+      "average_error": -0.004,
+      "typical_miss": 0.187
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.953,
+       "ci95": [
+        0.923,
+        0.974
+       ]
+      },
+      "says_effect": {
+       "rate": 0.047,
+       "ci95": [
+        0.026,
+        0.077
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.047,
+       "ci95": [
+        0.026,
+        0.077
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.176
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.95,
+       "ci95": [
+        0.919,
+        0.972
+       ]
+      },
+      "says_effect": {
+       "rate": 0.05,
+       "ci95": [
+        0.028,
+        0.081
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.05,
+       "ci95": [
+        0.028,
+        0.081
+       ]
+      },
+      "average_error": -0.003,
+      "typical_miss": 0.153
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "says_effect": {
+       "rate": 0.06,
+       "ci95": [
+        0.036,
+        0.093
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.06,
+       "ci95": [
+        0.036,
+        0.093
+       ]
+      },
+      "average_error": -0.001,
+      "typical_miss": 0.15
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.957,
+       "ci95": [
+        0.927,
+        0.977
+       ]
+      },
+      "says_effect": {
+       "rate": 0.043,
+       "ci95": [
+        0.023,
+        0.073
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.043,
+       "ci95": [
+        0.023,
+        0.073
+       ]
+      },
+      "average_error": -0.004,
+      "typical_miss": 0.129
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.957,
+       "ci95": [
+        0.927,
+        0.977
+       ]
+      },
+      "says_effect": {
+       "rate": 0.043,
+       "ci95": [
+        0.023,
+        0.073
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.043,
+       "ci95": [
+        0.023,
+        0.073
+       ]
+      },
+      "average_error": -0.028,
+      "typical_miss": 0.183
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.967,
+       "ci95": [
+        0.94,
+        0.984
+       ]
+      },
+      "says_effect": {
+       "rate": 0.033,
+       "ci95": [
+        0.016,
+        0.06
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.033,
+       "ci95": [
+        0.016,
+        0.06
+       ]
+      },
+      "average_error": 0.003,
+      "typical_miss": 0.147
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.957,
+       "ci95": [
+        0.927,
+        0.977
+       ]
+      },
+      "says_effect": {
+       "rate": 0.043,
+       "ci95": [
+        0.023,
+        0.073
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.043,
+       "ci95": [
+        0.023,
+        0.073
+       ]
+      },
+      "average_error": -0.0,
+      "typical_miss": 0.141
+     }
+    },
+    "leading": {
+     "factor_model": 135,
+     "structural": 17,
+     "synthetic_did": 36,
+     "did": 55,
+     "did_trend": 9,
+     "synthetic_control": 48
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.993,
+      "ci95": [
+       0.976,
+       0.999
+      ]
+     },
+     "did": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "did_trend": {
+      "rate": 0.957,
+      "ci95": [
+       0.927,
+       0.977
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.957,
+      "ci95": [
+       0.927,
+       0.977
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.943,
+      "ci95": [
+       0.911,
+       0.967
+      ]
+     },
+     "factor_model": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     },
+     "structural": {
+      "rate": 0.967,
+      "ci95": [
+       0.94,
+       0.984
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.2,
+       "ci95": [
+        0.156,
+        0.25
+       ]
+      },
+      "says_effect": {
+       "rate": 0.877,
+       "ci95": [
+        0.834,
+        0.912
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.492,
+      "typical_miss": 0.51
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.183,
+       "ci95": [
+        0.141,
+        0.232
+       ]
+      },
+      "says_effect": {
+       "rate": 0.833,
+       "ci95": [
+        0.786,
+        0.874
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.504,
+      "typical_miss": 0.538
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.813,
+       "ci95": [
+        0.765,
+        0.856
+       ]
+      },
+      "says_effect": {
+       "rate": 0.41,
+       "ci95": [
+        0.354,
+        0.468
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.014,
+      "typical_miss": 0.377
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.26,
+       "ci95": [
+        0.211,
+        0.314
+       ]
+      },
+      "says_effect": {
+       "rate": 0.753,
+       "ci95": [
+        0.701,
+        0.801
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.504,
+      "typical_miss": 0.538
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.287,
+       "ci95": [
+        0.236,
+        0.341
+       ]
+      },
+      "says_effect": {
+       "rate": 0.74,
+       "ci95": [
+        0.686,
+        0.789
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.502,
+      "typical_miss": 0.532
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.14,
+       "ci95": [
+        0.103,
+        0.184
+       ]
+      },
+      "says_effect": {
+       "rate": 0.833,
+       "ci95": [
+        0.786,
+        0.874
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.503,
+      "typical_miss": 0.526
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.157,
+       "ci95": [
+        0.117,
+        0.203
+       ]
+      },
+      "says_effect": {
+       "rate": 0.85,
+       "ci95": [
+        0.804,
+        0.888
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.501,
+      "typical_miss": 0.523
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.077,
+       "ci95": [
+        0.049,
+        0.113
+       ]
+      },
+      "says_effect": {
+       "rate": 0.903,
+       "ci95": [
+        0.864,
+        0.934
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.504,
+      "typical_miss": 0.521
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.577,
+       "ci95": [
+        0.519,
+        0.633
+       ]
+      },
+      "says_effect": {
+       "rate": 0.747,
+       "ci95": [
+        0.693,
+        0.795
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.419,
+      "typical_miss": 0.461
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.12,
+       "ci95": [
+        0.085,
+        0.162
+       ]
+      },
+      "says_effect": {
+       "rate": 0.89,
+       "ci95": [
+        0.849,
+        0.923
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.496,
+      "typical_miss": 0.517
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.083,
+       "ci95": [
+        0.055,
+        0.121
+       ]
+      },
+      "says_effect": {
+       "rate": 0.907,
+       "ci95": [
+        0.868,
+        0.937
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.5,
+      "typical_miss": 0.52
+     }
+    },
+    "leading": {
+     "factor_model": 140,
+     "synthetic_did": 35,
+     "did": 55,
+     "did_trend": 9,
+     "synthetic_control": 48,
+     "structural": 13
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.993,
+      "ci95": [
+       0.976,
+       0.999
+      ]
+     },
+     "did": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "did_trend": {
+      "rate": 0.957,
+      "ci95": [
+       0.927,
+       0.977
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.957,
+      "ci95": [
+       0.927,
+       0.977
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.943,
+      "ci95": [
+       0.911,
+       0.967
+      ]
+     },
+     "factor_model": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     },
+     "structural": {
+      "rate": 0.967,
+      "ci95": [
+       0.94,
+       0.984
+      ]
+     }
+    }
+   }
+  },
+  "same_day_event": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "average_error": 1.003,
+      "typical_miss": 1.013
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "says_effect": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "average_error": 0.997,
+      "typical_miss": 1.015
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.253,
+       "ci95": [
+        0.205,
+        0.307
+       ]
+      },
+      "says_effect": {
+       "rate": 0.747,
+       "ci95": [
+        0.693,
+        0.795
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.747,
+       "ci95": [
+        0.693,
+        0.795
+       ]
+      },
+      "average_error": 1.023,
+      "typical_miss": 1.088
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.027,
+       "ci95": [
+        0.012,
+        0.052
+       ]
+      },
+      "says_effect": {
+       "rate": 0.973,
+       "ci95": [
+        0.948,
+        0.988
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.973,
+       "ci95": [
+        0.948,
+        0.988
+       ]
+      },
+      "average_error": 0.997,
+      "typical_miss": 1.015
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.02,
+       "ci95": [
+        0.007,
+        0.043
+       ]
+      },
+      "says_effect": {
+       "rate": 0.98,
+       "ci95": [
+        0.957,
+        0.993
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.98,
+       "ci95": [
+        0.957,
+        0.993
+       ]
+      },
+      "average_error": 1.01,
+      "typical_miss": 1.03
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.998,
+      "typical_miss": 1.009
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 1.002,
+      "typical_miss": 1.015
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.997,
+      "typical_miss": 1.005
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "average_error": 0.982,
+      "typical_miss": 0.998
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "average_error": 1.007,
+      "typical_miss": 1.017
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.998,
+      "typical_miss": 1.008
+     }
+    },
+    "leading": {
+     "factor_model": 122,
+     "did": 60,
+     "synthetic_control": 59,
+     "synthetic_did": 29,
+     "structural": 17,
+     "did_trend": 12,
+     "before_after": 1
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.99,
+      "ci95": [
+       0.971,
+       0.998
+      ]
+     },
+     "did": {
+      "rate": 0.943,
+      "ci95": [
+       0.911,
+       0.967
+      ]
+     },
+     "did_trend": {
+      "rate": 0.937,
+      "ci95": [
+       0.903,
+       0.961
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.96,
+      "ci95": [
+       0.931,
+       0.979
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.947,
+      "ci95": [
+       0.915,
+       0.969
+      ]
+     },
+     "factor_model": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "structural": {
+      "rate": 0.947,
+      "ci95": [
+       0.915,
+       0.969
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.003,
+      "typical_miss": 1.013
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.997,
+      "typical_miss": 1.015
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.253,
+       "ci95": [
+        0.205,
+        0.307
+       ]
+      },
+      "says_effect": {
+       "rate": 0.993,
+       "ci95": [
+        0.976,
+        0.999
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.023,
+      "typical_miss": 1.088
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.027,
+       "ci95": [
+        0.012,
+        0.052
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.997,
+      "typical_miss": 1.015
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.02,
+       "ci95": [
+        0.007,
+        0.043
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.01,
+      "typical_miss": 1.03
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.998,
+      "typical_miss": 1.009
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.002,
+      "typical_miss": 1.015
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.997,
+      "typical_miss": 1.005
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.982,
+      "typical_miss": 0.998
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.007,
+      "typical_miss": 1.017
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.998,
+      "typical_miss": 1.008
+     }
+    },
+    "leading": {
+     "factor_model": 122,
+     "did": 60,
+     "synthetic_control": 59,
+     "synthetic_did": 29,
+     "structural": 17,
+     "did_trend": 12,
+     "before_after": 1
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.99,
+      "ci95": [
+       0.971,
+       0.998
+      ]
+     },
+     "did": {
+      "rate": 0.943,
+      "ci95": [
+       0.911,
+       0.967
+      ]
+     },
+     "did_trend": {
+      "rate": 0.937,
+      "ci95": [
+       0.903,
+       0.961
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.96,
+      "ci95": [
+       0.931,
+       0.979
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.947,
+      "ci95": [
+       0.915,
+       0.969
+      ]
+     },
+     "factor_model": {
+      "rate": 0.94,
+      "ci95": [
+       0.907,
+       0.964
+      ]
+     },
+     "structural": {
+      "rate": 0.947,
+      "ci95": [
+       0.915,
+       0.969
+      ]
+     }
+    }
+   }
+  },
+  "surprise": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.95,
+       "ci95": [
+        0.919,
+        0.972
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.93,
+       "ci95": [
+        0.894,
+        0.957
+       ]
+      },
+      "says_effect": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "average_error": 0.13,
+      "typical_miss": 0.425
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.437,
+       "ci95": [
+        0.38,
+        0.495
+       ]
+      },
+      "says_effect": {
+       "rate": 0.563,
+       "ci95": [
+        0.505,
+        0.62
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.563,
+       "ci95": [
+        0.505,
+        0.62
+       ]
+      },
+      "average_error": 0.088,
+      "typical_miss": 0.739
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.75,
+       "ci95": [
+        0.697,
+        0.798
+       ]
+      },
+      "says_effect": {
+       "rate": 0.25,
+       "ci95": [
+        0.202,
+        0.303
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.25,
+       "ci95": [
+        0.202,
+        0.303
+       ]
+      },
+      "average_error": 0.086,
+      "typical_miss": 0.789
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.6,
+       "ci95": [
+        0.542,
+        0.656
+       ]
+      },
+      "says_effect": {
+       "rate": 0.4,
+       "ci95": [
+        0.344,
+        0.458
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.4,
+       "ci95": [
+        0.344,
+        0.458
+       ]
+      },
+      "average_error": 0.088,
+      "typical_miss": 0.739
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.727,
+       "ci95": [
+        0.672,
+        0.776
+       ]
+      },
+      "says_effect": {
+       "rate": 0.273,
+       "ci95": [
+        0.224,
+        0.328
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.273,
+       "ci95": [
+        0.224,
+        0.328
+       ]
+      },
+      "average_error": 0.115,
+      "typical_miss": 0.464
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.517,
+       "ci95": [
+        0.459,
+        0.574
+       ]
+      },
+      "says_effect": {
+       "rate": 0.483,
+       "ci95": [
+        0.426,
+        0.541
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.483,
+       "ci95": [
+        0.426,
+        0.541
+       ]
+      },
+      "average_error": 0.023,
+      "typical_miss": 0.994
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.637,
+       "ci95": [
+        0.579,
+        0.691
+       ]
+      },
+      "says_effect": {
+       "rate": 0.363,
+       "ci95": [
+        0.309,
+        0.421
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.363,
+       "ci95": [
+        0.309,
+        0.421
+       ]
+      },
+      "average_error": 0.121,
+      "typical_miss": 0.601
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.637,
+       "ci95": [
+        0.579,
+        0.691
+       ]
+      },
+      "says_effect": {
+       "rate": 0.363,
+       "ci95": [
+        0.309,
+        0.421
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.363,
+       "ci95": [
+        0.309,
+        0.421
+       ]
+      },
+      "average_error": 0.079,
+      "typical_miss": 0.579
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.617,
+       "ci95": [
+        0.559,
+        0.672
+       ]
+      },
+      "says_effect": {
+       "rate": 0.383,
+       "ci95": [
+        0.328,
+        0.441
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.383,
+       "ci95": [
+        0.328,
+        0.441
+       ]
+      },
+      "average_error": 0.323,
+      "typical_miss": 0.681
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.95,
+       "ci95": [
+        0.919,
+        0.972
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.863,
+       "ci95": [
+        0.818,
+        0.901
+       ]
+      },
+      "says_effect": {
+       "rate": 0.13,
+       "ci95": [
+        0.094,
+        0.173
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.13,
+       "ci95": [
+        0.094,
+        0.173
+       ]
+      },
+      "average_error": 0.134,
+      "typical_miss": 0.461
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.587,
+       "ci95": [
+        0.529,
+        0.643
+       ]
+      },
+      "says_effect": {
+       "rate": 0.413,
+       "ci95": [
+        0.357,
+        0.471
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.413,
+       "ci95": [
+        0.357,
+        0.471
+       ]
+      },
+      "average_error": 0.09,
+      "typical_miss": 0.611
+     }
+    },
+    "leading": {
+     "no answer": 15,
+     "structural": 44,
+     "factor_model": 73,
+     "did_trend": 61,
+     "did": 35,
+     "synthetic_did": 36,
+     "synthetic_control": 15,
+     "before_after": 21
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.783,
+      "ci95": [
+       0.732,
+       0.829
+      ]
+     },
+     "did": {
+      "rate": 0.513,
+      "ci95": [
+       0.455,
+       0.571
+      ]
+     },
+     "did_trend": {
+      "rate": 0.747,
+      "ci95": [
+       0.693,
+       0.795
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.483,
+      "ci95": [
+       0.426,
+       0.541
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.567,
+      "ci95": [
+       0.509,
+       0.624
+      ]
+     },
+     "factor_model": {
+      "rate": 0.54,
+      "ci95": [
+       0.482,
+       0.597
+      ]
+     },
+     "structural": {
+      "rate": 0.71,
+      "ci95": [
+       0.655,
+       0.761
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.95,
+       "ci95": [
+        0.919,
+        0.972
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.93,
+       "ci95": [
+        0.894,
+        0.957
+       ]
+      },
+      "says_effect": {
+       "rate": 0.877,
+       "ci95": [
+        0.834,
+        0.912
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.13,
+      "typical_miss": 0.425
+     },
+     "textbook_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.437,
+       "ci95": [
+        0.38,
+        0.495
+       ]
+      },
+      "says_effect": {
+       "rate": 0.91,
+       "ci95": [
+        0.872,
+        0.94
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.037,
+       "ci95": [
+        0.018,
+        0.065
+       ]
+      },
+      "average_error": 0.088,
+      "typical_miss": 0.739
+     },
+     "before_after": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.75,
+       "ci95": [
+        0.697,
+        0.798
+       ]
+      },
+      "says_effect": {
+       "rate": 0.633,
+       "ci95": [
+        0.576,
+        0.688
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.01,
+       "ci95": [
+        0.002,
+        0.029
+       ]
+      },
+      "average_error": 0.086,
+      "typical_miss": 0.789
+     },
+     "did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.6,
+       "ci95": [
+        0.542,
+        0.656
+       ]
+      },
+      "says_effect": {
+       "rate": 0.853,
+       "ci95": [
+        0.808,
+        0.891
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.03,
+       "ci95": [
+        0.014,
+        0.056
+       ]
+      },
+      "average_error": 0.088,
+      "typical_miss": 0.739
+     },
+     "did_trend": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.727,
+       "ci95": [
+        0.672,
+        0.776
+       ]
+      },
+      "says_effect": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.018
+       ]
+      },
+      "average_error": 0.115,
+      "typical_miss": 0.464
+     },
+     "synthetic_control": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.517,
+       "ci95": [
+        0.459,
+        0.574
+       ]
+      },
+      "says_effect": {
+       "rate": 0.9,
+       "ci95": [
+        0.86,
+        0.932
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.08,
+       "ci95": [
+        0.052,
+        0.117
+       ]
+      },
+      "average_error": 0.023,
+      "typical_miss": 0.994
+     },
+     "synthetic_did": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.637,
+       "ci95": [
+        0.579,
+        0.691
+       ]
+      },
+      "says_effect": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.01,
+       "ci95": [
+        0.002,
+        0.029
+       ]
+      },
+      "average_error": 0.121,
+      "typical_miss": 0.601
+     },
+     "factor_model": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.637,
+       "ci95": [
+        0.579,
+        0.691
+       ]
+      },
+      "says_effect": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.027,
+       "ci95": [
+        0.012,
+        0.052
+       ]
+      },
+      "average_error": 0.079,
+      "typical_miss": 0.579
+     },
+     "structural": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.617,
+       "ci95": [
+        0.559,
+        0.672
+       ]
+      },
+      "says_effect": {
+       "rate": 0.963,
+       "ci95": [
+        0.935,
+        0.982
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.323,
+      "typical_miss": 0.681
+     },
+     "pick_one": {
+      "answered": {
+       "rate": 0.95,
+       "ci95": [
+        0.919,
+        0.972
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.863,
+       "ci95": [
+        0.818,
+        0.901
+       ]
+      },
+      "says_effect": {
+       "rate": 0.89,
+       "ci95": [
+        0.849,
+        0.923
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.134,
+      "typical_miss": 0.461
+     },
+     "no_rejecting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.587,
+       "ci95": [
+        0.529,
+        0.643
+       ]
+      },
+      "says_effect": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.03,
+       "ci95": [
+        0.014,
+        0.056
+       ]
+      },
+      "average_error": 0.09,
+      "typical_miss": 0.611
+     }
+    },
+    "leading": {
+     "no answer": 15,
+     "structural": 44,
+     "factor_model": 73,
+     "did_trend": 61,
+     "did": 35,
+     "synthetic_did": 36,
+     "synthetic_control": 15,
+     "before_after": 21
+    },
+    "passed": {
+     "before_after": {
+      "rate": 0.783,
+      "ci95": [
+       0.732,
+       0.829
+      ]
+     },
+     "did": {
+      "rate": 0.513,
+      "ci95": [
+       0.455,
+       0.571
+      ]
+     },
+     "did_trend": {
+      "rate": 0.747,
+      "ci95": [
+       0.693,
+       0.795
+      ]
+     },
+     "synthetic_control": {
+      "rate": 0.483,
+      "ci95": [
+       0.426,
+       0.541
+      ]
+     },
+     "synthetic_did": {
+      "rate": 0.567,
+      "ci95": [
+       0.509,
+       0.624
+      ]
+     },
+     "factor_model": {
+      "rate": 0.54,
+      "ci95": [
+       0.482,
+       0.597
+      ]
+     },
+     "structural": {
+      "rate": 0.71,
+      "ci95": [
+       0.655,
+       0.761
+      ]
+     }
+    }
+   }
+  }
+ },
+ "opt_in": {
+  "logged": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.946,
+       "ci95": [
+        0.915,
+        0.969
+       ]
+      },
+      "says_effect": {
+       "rate": 0.053,
+       "ci95": [
+        0.031,
+        0.085
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.053,
+       "ci95": [
+        0.031,
+        0.085
+       ]
+      },
+      "average_error": 0.004,
+      "typical_miss": 0.077
+     },
+     "simple_difference": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.543,
+      "typical_miss": 0.548
+     },
+     "weighting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.92,
+       "ci95": [
+        0.883,
+        0.948
+       ]
+      },
+      "says_effect": {
+       "rate": 0.08,
+       "ci95": [
+        0.052,
+        0.117
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.08,
+       "ci95": [
+        0.052,
+        0.117
+       ]
+      },
+      "average_error": 0.003,
+      "typical_miss": 0.068
+     },
+     "doubly_robust": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.923,
+       "ci95": [
+        0.887,
+        0.951
+       ]
+      },
+      "says_effect": {
+       "rate": 0.077,
+       "ci95": [
+        0.049,
+        0.113
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.077,
+       "ci95": [
+        0.049,
+        0.113
+       ]
+      },
+      "average_error": 0.002,
+      "typical_miss": 0.067
+     },
+     "doubly_robust_change": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.067,
+       "ci95": [
+        0.041,
+        0.101
+       ]
+      },
+      "average_error": 0.005,
+      "typical_miss": 0.092
+     },
+     "double_ml": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.917,
+       "ci95": [
+        0.879,
+        0.945
+       ]
+      },
+      "says_effect": {
+       "rate": 0.083,
+       "ci95": [
+        0.055,
+        0.121
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.083,
+       "ci95": [
+        0.055,
+        0.121
+       ]
+      },
+      "average_error": 0.006,
+      "typical_miss": 0.093
+     }
+    },
+    "leading": {
+     "weighting": 133,
+     "doubly_robust": 134,
+     "double_ml": 26,
+     "no answer": 1,
+     "doubly_robust_change": 6
+    },
+    "passed": {
+     "simple_difference": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "weighting": {
+      "rate": 0.947,
+      "ci95": [
+       0.915,
+       0.969
+      ]
+     },
+     "doubly_robust": {
+      "rate": 0.95,
+      "ci95": [
+       0.919,
+       0.972
+      ]
+     },
+     "doubly_robust_change": {
+      "rate": 0.957,
+      "ci95": [
+       0.927,
+       0.977
+      ]
+     },
+     "double_ml": {
+      "rate": 0.967,
+      "ci95": [
+       0.94,
+       0.984
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.953,
+       "ci95": [
+        0.923,
+        0.974
+       ]
+      },
+      "says_effect": {
+       "rate": 0.997,
+       "ci95": [
+        0.982,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.003,
+      "typical_miss": 0.077
+     },
+     "simple_difference": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.543,
+      "typical_miss": 0.548
+     },
+     "weighting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.92,
+       "ci95": [
+        0.883,
+        0.948
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.003,
+      "typical_miss": 0.068
+     },
+     "doubly_robust": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.923,
+       "ci95": [
+        0.887,
+        0.951
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.002,
+      "typical_miss": 0.067
+     },
+     "doubly_robust_change": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.933,
+       "ci95": [
+        0.899,
+        0.959
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.005,
+      "typical_miss": 0.092
+     },
+     "double_ml": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.923,
+       "ci95": [
+        0.887,
+        0.951
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.002,
+      "typical_miss": 0.093
+     }
+    },
+    "leading": {
+     "weighting": 133,
+     "doubly_robust": 134,
+     "double_ml": 26,
+     "no answer": 1,
+     "doubly_robust_change": 6
+    },
+    "passed": {
+     "simple_difference": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "weighting": {
+      "rate": 0.947,
+      "ci95": [
+       0.915,
+       0.969
+      ]
+     },
+     "doubly_robust": {
+      "rate": 0.95,
+      "ci95": [
+       0.919,
+       0.972
+      ]
+     },
+     "doubly_robust_change": {
+      "rate": 0.957,
+      "ci95": [
+       0.927,
+       0.977
+      ]
+     },
+     "double_ml": {
+      "rate": 0.967,
+      "ci95": [
+       0.94,
+       0.984
+      ]
+     }
+    }
+   }
+  },
+  "hidden": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.986,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "says_effect": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.013,
+       "ci95": [
+        0.004,
+        0.034
+       ]
+      },
+      "average_error": -0.001,
+      "typical_miss": 0.074
+     },
+     "simple_difference": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 1.233,
+      "typical_miss": 1.235
+     },
+     "weighting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.841,
+      "typical_miss": 0.844
+     },
+     "doubly_robust": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.613,
+      "typical_miss": 0.616
+     },
+     "doubly_robust_change": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.97,
+       "ci95": [
+        0.944,
+        0.986
+       ]
+      },
+      "says_effect": {
+       "rate": 0.03,
+       "ci95": [
+        0.014,
+        0.056
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.03,
+       "ci95": [
+        0.014,
+        0.056
+       ]
+      },
+      "average_error": 0.001,
+      "typical_miss": 0.074
+     },
+     "double_ml": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.96,
+       "ci95": [
+        0.931,
+        0.979
+       ]
+      },
+      "says_effect": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.04,
+       "ci95": [
+        0.021,
+        0.069
+       ]
+      },
+      "average_error": -0.0,
+      "typical_miss": 0.078
+     }
+    },
+    "leading": {
+     "double_ml": 223,
+     "doubly_robust_change": 73,
+     "no answer": 4
+    },
+    "passed": {
+     "simple_difference": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "weighting": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "doubly_robust": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "doubly_robust_change": {
+      "rate": 0.977,
+      "ci95": [
+       0.953,
+       0.991
+      ]
+     },
+     "double_ml": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.98,
+       "ci95": [
+        0.956,
+        0.993
+       ]
+      },
+      "says_effect": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.005,
+      "typical_miss": 0.074
+     },
+     "simple_difference": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.233,
+      "typical_miss": 1.235
+     },
+     "weighting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.841,
+      "typical_miss": 0.844
+     },
+     "doubly_robust": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.613,
+      "typical_miss": 0.616
+     },
+     "doubly_robust_change": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.97,
+       "ci95": [
+        0.944,
+        0.986
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.001,
+      "typical_miss": 0.074
+     },
+     "double_ml": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.953,
+       "ci95": [
+        0.923,
+        0.974
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": -0.008,
+      "typical_miss": 0.079
+     }
+    },
+    "leading": {
+     "double_ml": 220,
+     "doubly_robust_change": 76,
+     "no answer": 4
+    },
+    "passed": {
+     "simple_difference": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "weighting": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "doubly_robust": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "doubly_robust_change": {
+      "rate": 0.977,
+      "ci95": [
+       0.953,
+       0.991
+      ]
+     },
+     "double_ml": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     }
+    }
+   }
+  },
+  "curved": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.93,
+       "ci95": [
+        0.895,
+        0.956
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.961,
+       "ci95": [
+        0.931,
+        0.98
+       ]
+      },
+      "says_effect": {
+       "rate": 0.037,
+       "ci95": [
+        0.018,
+        0.065
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.037,
+       "ci95": [
+        0.018,
+        0.065
+       ]
+      },
+      "average_error": 0.022,
+      "typical_miss": 0.092
+     },
+     "simple_difference": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 1.557,
+      "typical_miss": 1.56
+     },
+     "weighting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 1.214,
+      "typical_miss": 1.219
+     },
+     "doubly_robust": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.907,
+      "typical_miss": 0.912
+     },
+     "doubly_robust_change": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.611,
+      "typical_miss": 0.62
+     },
+     "double_ml": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.937,
+       "ci95": [
+        0.903,
+        0.961
+       ]
+      },
+      "says_effect": {
+       "rate": 0.063,
+       "ci95": [
+        0.039,
+        0.097
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.063,
+       "ci95": [
+        0.039,
+        0.097
+       ]
+      },
+      "average_error": 0.021,
+      "typical_miss": 0.096
+     }
+    },
+    "leading": {
+     "double_ml": 279,
+     "no answer": 21
+    },
+    "passed": {
+     "simple_difference": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "weighting": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "doubly_robust": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "doubly_robust_change": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "double_ml": {
+      "rate": 0.93,
+      "ci95": [
+       0.895,
+       0.956
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.93,
+       "ci95": [
+        0.895,
+        0.956
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.964,
+       "ci95": [
+        0.935,
+        0.983
+       ]
+      },
+      "says_effect": {
+       "rate": 0.93,
+       "ci95": [
+        0.895,
+        0.956
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.012,
+      "typical_miss": 0.09
+     },
+     "simple_difference": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.557,
+      "typical_miss": 1.56
+     },
+     "weighting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 1.214,
+      "typical_miss": 1.219
+     },
+     "doubly_robust": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.907,
+      "typical_miss": 0.912
+     },
+     "doubly_robust_change": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.611,
+      "typical_miss": 0.62
+     },
+     "double_ml": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.94,
+       "ci95": [
+        0.907,
+        0.964
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.012,
+      "typical_miss": 0.094
+     }
+    },
+    "leading": {
+     "double_ml": 279,
+     "no answer": 21
+    },
+    "passed": {
+     "simple_difference": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "weighting": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "doubly_robust": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "doubly_robust_change": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "double_ml": {
+      "rate": 0.93,
+      "ci95": [
+       0.895,
+       0.956
+      ]
+     }
+    }
+   }
+  },
+  "new_need": {
+   "effect_0": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.019
+       ]
+      },
+      "says_effect": {
+       "rate": 0.983,
+       "ci95": [
+        0.962,
+        0.995
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.983,
+       "ci95": [
+        0.962,
+        0.995
+       ]
+      },
+      "average_error": 0.45,
+      "typical_miss": 0.455
+     },
+     "simple_difference": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.907,
+      "typical_miss": 0.909
+     },
+     "weighting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.452,
+      "typical_miss": 0.457
+     },
+     "doubly_robust": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.451,
+      "typical_miss": 0.456
+     },
+     "doubly_robust_change": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.451,
+      "typical_miss": 0.459
+     },
+     "double_ml": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "average_error": 0.444,
+      "typical_miss": 0.453
+     }
+    },
+    "leading": {
+     "doubly_robust": 149,
+     "double_ml": 18,
+     "weighting": 124,
+     "doubly_robust_change": 5,
+     "no answer": 4
+    },
+    "passed": {
+     "simple_difference": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "weighting": {
+      "rate": 0.947,
+      "ci95": [
+       0.915,
+       0.969
+      ]
+     },
+     "doubly_robust": {
+      "rate": 0.953,
+      "ci95": [
+       0.923,
+       0.974
+      ]
+     },
+     "doubly_robust_change": {
+      "rate": 0.953,
+      "ci95": [
+       0.923,
+       0.974
+      ]
+     },
+     "double_ml": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     }
+    }
+   },
+   "effect_1": {
+    "scores": {
+     "rehearsal": {
+      "answered": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.003,
+       "ci95": [
+        0.0,
+        0.019
+       ]
+      },
+      "says_effect": {
+       "rate": 0.987,
+       "ci95": [
+        0.966,
+        0.996
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.449,
+      "typical_miss": 0.454
+     },
+     "simple_difference": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.907,
+      "typical_miss": 0.909
+     },
+     "weighting": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.452,
+      "typical_miss": 0.457
+     },
+     "doubly_robust": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.451,
+      "typical_miss": 0.456
+     },
+     "doubly_robust_change": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.451,
+      "typical_miss": 0.459
+     },
+     "double_ml": {
+      "answered": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "covers_truth": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "says_effect": {
+       "rate": 1.0,
+       "ci95": [
+        0.988,
+        1.0
+       ]
+      },
+      "wrong_call": {
+       "rate": 0.0,
+       "ci95": [
+        0.0,
+        0.012
+       ]
+      },
+      "average_error": 0.437,
+      "typical_miss": 0.446
+     }
+    },
+    "leading": {
+     "doubly_robust": 149,
+     "double_ml": 18,
+     "weighting": 124,
+     "doubly_robust_change": 5,
+     "no answer": 4
+    },
+    "passed": {
+     "simple_difference": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "weighting": {
+      "rate": 0.947,
+      "ci95": [
+       0.915,
+       0.969
+      ]
+     },
+     "doubly_robust": {
+      "rate": 0.953,
+      "ci95": [
+       0.923,
+       0.974
+      ]
+     },
+     "doubly_robust_change": {
+      "rate": 0.953,
+      "ci95": [
+       0.923,
+       0.974
+      ]
+     },
+     "double_ml": {
+      "rate": 0.963,
+      "ci95": [
+       0.935,
+       0.982
+      ]
+     }
+    }
+   }
+  }
+ }
+}

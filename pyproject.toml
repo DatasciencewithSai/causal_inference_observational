@@ -12,7 +12,10 @@ license = { text = "MIT" }
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff>=0.4"]
+ml = ["econml>=0.16; python_version<'3.14'", "scikit-learn>=1.3"]
+real = ["pandas>=2", "pyreadr>=0.5"]
+# statsmodels is only the reference implementation in tests/test_impact.py
+dev = ["pytest>=7", "ruff>=0.4", "statsmodels>=0.14"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/causal"]

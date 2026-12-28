@@ -1,12 +1,21 @@
 # Roadmap
 
 - [x] Difference-in-differences (2x2) with cluster-robust standard errors
+- [x] Market-level DiD interval that holds with few launch markets
 - [x] Propensity scores, IPW ATE with bootstrap CI, SMD balance diagnostics
 - [ ] Event-study / staggered DiD with pre-trend checks
-- [ ] Synthetic control
+- [x] Synthetic control, synthetic DiD, and a factor model
+- [x] Dress rehearsal: test every method on the data, reject the ones that fail, or refuse
+- [x] Dress rehearsal: check on real data (Uber pickups, LaLonde job training)
+- [x] Dress rehearsal: blend trusted methods, which cuts false claims in fast-growing markets
+- [ ] Dress rehearsal: find real effects more often in fast-growing markets, without more false claims
+- [ ] Dress rehearsal: effect on adopters, not on everyone
+- [ ] Dress rehearsal: staggered launches
+- [ ] Uplift: who to target, scored separately from the average effect
 - [ ] Market matching (time-series distance to pick control markets) — see Experimentation_guide notes
 - [ ] Regression discontinuity (local linear, bandwidth selection)
-- [ ] Bayesian structural time series (CausalImpact-style)
+- [x] Bayesian structural time series (CausalImpact, Brodersen et al. 2015): local level + regression, exact grid posterior
+- [ ] CausalImpact extras: spike-and-slab control selection, seasonal component, dynamic regression
 - [ ] Matching estimators (nearest neighbor on propensity / covariates)
-- [ ] Doubly robust (AIPW) estimator
+- [x] Doubly robust (AIPW) estimator, and double ML through EconML
 - [ ] Example notebooks per method
