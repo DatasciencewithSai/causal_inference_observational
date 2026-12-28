@@ -131,6 +131,7 @@ def structural(panel: Panel) -> float:
     Launch markets = level that drifts day by day + slope * other markets + noise. Fitted by maximum
     likelihood with one predictor, the average of the other markets, where CausalImpact is Bayesian
     and can select among many. Assumes that relationship would have held after launch.
+    A fast point estimate for rehearsals; use `causal.causal_impact` to analyze a single series.
     """
     y, n = panel.launch_mean, panel.launch
     x = np.column_stack([np.ones(len(y)), panel.others.mean(axis=0)])

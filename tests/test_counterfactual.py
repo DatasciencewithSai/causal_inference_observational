@@ -3,7 +3,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from causal import METHODS, Panel
+from causal import METHODS, Panel, causal_impact
 from causal.counterfactual import simplex_weights
 from causal.worlds import WORLDS, World
 
@@ -75,3 +75,10 @@ def test_panel_rejects_bad_input(change):
     good = {"y": np.zeros((5, 20)), "launched": np.array([1, 0, 0, 0, 0]), "launch": 10}
     with pytest.raises(ValueError):
         Panel(**{**good, **change})
+
+
+@pytest.mark.parametrize("name", ["calm", "own_trend", "dip_before"])
+def test_fast_structural_estimate_agrees_with_causal_impact(name):
+    p = WORLDS[name].draw(0)
+    full = causal_impact(p.launch_mean, p.others.mean(axis=0), n_pre=p.launch)
+    assert abs(METHODS["structural"](p) - full.effect) < 0.25 * full.se
